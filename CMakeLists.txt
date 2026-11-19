@@ -9,4 +9,4 @@ project(GroundControlRE C CXX)
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED OFF)
 
-add_executable(gc src/game/main.cpp src/game/sdf.c)
+add_executable(gc src/game/main.cpp src/game/sdf.c src/game/sdf_dir.c)
