@@ -3,6 +3,12 @@
 Reverse engineering of Ground Control Anthology (Massive Entertainment, 2000),
 inspired by decomp projects like zeldaret/tp.
 
+This repository does not contain any game assets or assembly whatsoever. An
+existing copy of the game is required.
+
+target linux and windows 10/11 
+
+
 ## What works
 
 - **SDF archive extractor** (pure Rust): fully decodes the game's `.sdf`
