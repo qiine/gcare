@@ -16,6 +16,7 @@ Cleaned TUs live in `src/game/`. Data formats documented in `docs/`.
 | `textcfg.c` | token parser (FUN_005e8980 pattern) | ✅ 316/316 ENT files parse |
 | `weapon.c` | WEAPONS.TXT parser (WeaponData::Load FUN_00425b50) | ✅ 245/245 weapons, E2E exit 0 |
 | `tec.c` | tech tree .TEC parser | ✅ DEFAULT/MULTIPLAYER/DEFAULTX parse (12/6/12 levels) |
+| `loc.c` | localization .LOC parser (id TAB text, multi-line) | ✅ 18/18 shipped .LOC files |
 | `winmain.c` | FUN_00404210 + entry | 🟡 structure clean, calls FUN_ stubs |
 | `gameloop.c` | FUN_004018a0 state machine | 🟡 |
 | `render.c` | FUN_00403f20 device/resolution | 🟡 |
@@ -24,7 +25,7 @@ Cleaned TUs live in `src/game/`. Data formats documented in `docs/`.
 | `vfs.c` | FUN_00410dc0/00412460/004128e0 archive mount | 🟡 |
 | `main.cpp` | entry: WinMain (Win) / SDF tests (Linux) | ✅ |
 
-**Tools** (E2E against shipped data): `ent_dump` (316 ENT), `weapon_dump` (245 weapons), `mgmt_dump` (EQUIPMENT.TXT/*.ATM), `tec_dump` (3 .TEC files).
+**Tools** (E2E against shipped data): `ent_dump` (316 ENT), `weapon_dump` (245 weapons), `mgmt_dump` (EQUIPMENT.TXT/*.ATM), `tec_dump` (3 .TEC), `loc_dump` (18 .LOC).
 
 **Key parsing insight**: keys are read as whitespace *tokens* (FUN_005e8980), values as whole *lines* (FUN_004121e0) — multi-word values like "TACTICAL BOMBS" are single lines. `//` comments to EOL. BEGIN <TYPE> starts a section; within WEAPON blocks the key order is fixed.
 
@@ -68,6 +69,7 @@ Cleaned TUs live in `src/game/`. Data formats documented in `docs/`.
 | WEAPONS.TXT | 1 | 245 weapon defs, BEGIN WEAPON/MOVER/REPTYPE | ✅ weapon.c (245/245) |
 | .ATM / EQUIPMENT.TXT | ~120 | attribute modifiers / equipment records | ✅ mgmt_dump (flat key-line records) |
 | .TEC | 4 | tech tree ([TECHLEVEL N CATEGORY] lists) | ✅ tec.c (all shipped .TEC files) |
+| .LOC | 117 | localization (id TAB text, multi-line) | ✅ loc.c (18/18 in DARKCONS0) |
 | .TXT/.SQD/.LOC/.PRP/.ENV/.OBD/.OBN/.ATM/.DSC/.SES/.CUT/.MS2 | ~2500 | token text configs | 🟡 textcfg ready |
 | .MAP | 79 | GenEd binary, 1024x1024x16B grid | ⬜ format noted |
 | .SLP/.MIS/.SE2/.TEM/.MBX/.SCT/.OBN | ~600 | mission binary/text mix | ⬜ |
