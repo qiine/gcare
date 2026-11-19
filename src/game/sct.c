@@ -42,6 +42,7 @@ int sct_parse(const char *data, size_t size, gc_sct_t *out) {
         int n = 0;
         while (p < end && *p != '\n' && n < (int)sizeof(line_buf) - 1) line_buf[n++] = *p++;
         line_buf[n] = '\0';
+        if (n > 0 && line_buf[n - 1] == '\r') line_buf[--n] = '\0';
         if (p < end && *p == '\n') p++;
 
         /* strip // comment */
@@ -58,15 +59,10 @@ int sct_parse(const char *data, size_t size, gc_sct_t *out) {
             indent = sp / 4;
         }
 
-        /* tokenize the rest */
-        char *tok = s;
-        while (*tok) {
-            while (*tok && isspace((unsigned char)*tok)) tok++;
-            if (!*tok) break;
-            char *start = tok;
-            while (*tok && !isspace((unsigned char)*tok)) tok++;
-            if (*tok) *tok++ = '\0';
-
+        /* one node per line: the whole trimmed line is the token (values may
+         * contain spaces, e.g. "Trucks One", "MAIN SEIGE UNITS") */
+        if (*s) {
+            char *start = s;
             int idx = sct_new_node(out, start, line_no);
             if (idx < 0) return -1;
 
