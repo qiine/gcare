@@ -1,9 +1,9 @@
-/* AUTO-GENERATED stubs for all decompiled FUN_ functions.
- * Allows the gc binary to link; replace TU by TU with real impls.
- * Generated from ghidra-out/gc.c function list. */
+/* AUTO-GENERATED stubs for decompiled FUN_ functions without a real impl yet.
+ * Functions listed in REAL_IMPL in alloc.c (etc.) are excluded.
+ * Generated from ghidra-out/gc.c. */
 #include <stddef.h>
 
-#pragma GCC diagnostic ignored "-Wunused-parameter"
+/* real impls live in: alloc.c (FUN_005e89be, FUN_005e89e7) */
 
 long FUN_00401080() { return 0; }
 long FUN_00401140() { return 0; }
@@ -8384,8 +8384,6 @@ long FUN_005e8980() { return 0; }
 long FUN_005e8992() { return 0; }
 long FUN_005e89a4() { return 0; }
 long FUN_005e89ac() { return 0; }
-long FUN_005e89be() { return 0; }
-long FUN_005e89e7() { return 0; }
 long FUN_005e89f2() { return 0; }
 long FUN_005e8b35() { return 0; }
 long FUN_005e8bfb() { return 0; }
