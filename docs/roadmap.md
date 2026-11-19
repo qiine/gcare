@@ -26,6 +26,7 @@ Last updated: 2026-11-19 (session: 9 parsers + script engine + entity DB, all E2
 
 | `script.c` | script engine: SCRIPT blocks -> action lists, name-based dispatch | ✅ 24/24 .SCT (M1: 55 scripts, START=17 actions) |
 | `entdb.c` | entity def DB (.ENT -> typed gc_entdef_t) | ✅ 316/316 DARKCONS0 ENTFILES (104 squads, 212 buildings) |
+| `mot.c` | LightWave motion .MOT (LWMO text) | ✅ 1737/1738 (LASERPULSE.MOT is a headerless variant) |
 
 Script engine (0x500000) original: FUN_00515430 = script-block parser (to
 ENDSCRIPT, FUN_00519100 per command via numeric ID table at 0x685984,
@@ -72,12 +73,12 @@ Recompiled dispatches by command name - 29 commands documented in map-format.md.
 | Format | Count | Magic / notes | Parser status |
 |---|---|---|---|
 | .TGA | 6858 | standard TGA (heightmap/lightmap/minimap) | ⬜ trivial |
-| .SWD | 3682 | custom swizzled/encrypted texture | ⬜ RE needed |
-| .PAL | 3666 | palette (with .SWD) | ⬜ |
+| .SWD | 3682 | 8-bit palette-index pixels, dims from sibling .TGA; decoded via .PAL (256x4 BGRA) + RGB565 (FUN_00521420, quant table FUN_0051df70) | 🟡 path mapped, delta decode in FUN_00521420 |
+| .PAL | 3666 | 256x4 BGRA palette (0x400 bytes) | ✅ trivial |
 | .WAV | 3406 | RIFF WAVE | ✅ standard |
-| .MOD | 2305 | entity model, binary (floats after 16-byte header) | ⬜ RE needed |
+| .MOD | 2305 | entity model binary: 12B zero + dims + name x2 + mesh data (parser FUN_00449df0 area / anim struct 0xd8) | 🟡 partially decoded |
 | .MPD | 1741 | music/voice, custom (starts 17 10 1b 41 ff f3...) = MP3-ish | ⬜ |
-| .MOT | 1738 | LightWave motion "LWMO\r\n" | ⬜ text-ish |
+| .MOT | 1738 | LightWave motion "LWMO" text: magic, version, channels, frames, then per-frame (5 ints + 9 floats) | ✅ mot.c 1737/1738 |
 | .PG | 1430 | particle gen, text "TEXTURE ..." | 🟡 textcfg |
 | .ENT | 856 | entity defs, token text | ✅ textcfg done (316/316) |
 | WEAPONS.TXT | 1 | 245 weapon defs, BEGIN WEAPON/MOVER/REPTYPE | ✅ weapon.c (245/245) |

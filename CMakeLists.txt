@@ -32,6 +32,7 @@ add_executable(gc
     src/game/sct.c
     src/game/script.c
     src/game/entdb.c
+    src/game/mot.c
 )
 # Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
 if(WIN32)
@@ -74,6 +75,9 @@ add_executable(script_dump src/tools/script_dump.cpp src/game/script.c src/game/
 
 # Entity definition DB (.ENT) dumper
 add_executable(entdb_dump src/tools/entdb_dump.cpp src/game/entdb.c)
+
+# LightWave motion (.MOT) dumper
+add_executable(mot_dump src/tools/mot_dump.cpp src/game/mot.c)
 
 # Decompile script now force-creates functions at callback label addresses
 # (WndProc 0x403280, dialog 0x402970, ...) so they appear in ghidra-out.
