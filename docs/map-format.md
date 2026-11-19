@@ -21,7 +21,7 @@ A mission directory `Missions/<M>/` contains (all prefixed with the mission name
 | `<M>.SQD` | text | squad loader | `[CRAYVEN]` section, then SQUAD blocks (entity, weapon, equip x2, count) |
 | `<M>.DSC` | text | briefing | `[SUCCESS]` / `[FAILURE]` / `[SUCCESSVOICE]` sections |
 | `<M>.MBX` | text | | mail/messages |
-| `<M>.SCT` | text | | script triggers |
+| `<M>.SCT` | text | FUN_00515430/FUN_00519100 | mission scripts: `SCRIPT <name> ... ENDSCRIPT` blocks with commands (see below) |
 | `<M>MINIMAP.TGA`, `<M>MEGAMAP.TGA`, `<M>BRIEFINGMAP.TGA`, ... | TGA/JPG | UI | minimap, briefing screen |
 | `<M>NAME.TXT`, `HISTORY.TXT` | text | | display name, campaign history |
 
@@ -40,3 +40,33 @@ A mission directory `Missions/<M>/` contains (all prefixed with the mission name
 .ENV, .OBN, .PRP, .SQD, .DSC, .ENT all share the same token-based syntax
 (see `docs/ent-format.md`): whitespace tokens, `//` comments, key + fixed
 number of value tokens, unknown tokens skipped.
+
+## .SCT script commands (29 unique, from all shipped .SCT files)
+
+Mapped to action IDs by FUN_0051aeb0 (table at 0x685984). Parsed per-command
+by FUN_00519100 (ScriptAction::ReadAction), executed by FUN_0051a110.
+
+| Command | Count | Purpose |
+|---|---|---|
+| AddEntity | 5986 | spawn squad/entity at point (ENTITY sub-block) |
+| CreateTrigger | 3450 | trigger (Random, TeamEnterArea, Timer, ...) |
+| SetFallbackOrder | 2349 | STAND_GROUND/PATROL/.../FOLLOW (FUN_0051aef0) |
+| SetBehaviour | 1504 | AGGRESSIVE/NORMAL/... |
+| MessageBox | 810 | show text |
+| AddDropzone | 695 | dropzone point for team |
+| EnableEntity | 589 | enable/disable entity |
+| RunScript | 386 | run named script block |
+| SetDirectOrder | 347 | ATTACK/SCOUT/... order |
+| UseSpecEqPosition | 241 | special equipment at position |
+| AddPointObjective | 239 | objective marker |
+| KillEntity | 192 | |
+| CompleteObjective | 166 | |
+| DestroyTrigger | 145 | |
+| Dropship | 143 | dropship arrival |
+| TutorialThing | 140 | tutorial flags (DisableCameraMovement...) |
+| RemoveEntity | 127 | |
+| Camera | 81 | camera move |
+| SoundTrack | 73 | music file |
+| UseSpecEq | 69 | |
+| FailMission / SucceedMission / EndMission | 177 | mission end |
+| RemovePointObjective / PlayerControl / RemoveDropzone / CountDown / SetCampaignFlag / EnableDropship | 131 | misc |
