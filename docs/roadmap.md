@@ -3,6 +3,8 @@
 Source of truth: `ghidra-out/gc.c` (8754 functions, 394,630 lines, raw Ghidra).
 Cleaned TUs live in `src/game/`. Data formats documented in `docs/`.
 
+Last updated: 2026-11-19 (session: data-parser sprint — 6 new parsers, all E2E-verified).
+
 ## Status legend
 - ✅ done & tested
 - 🟡 cleaned skeleton, deps still FUN_ stubs
