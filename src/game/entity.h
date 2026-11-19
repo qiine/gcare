@@ -30,6 +30,7 @@ typedef struct gc_entity {
  * Cleaned from FUN_004bb4f0 (CL_Entity::Create). */
 gc_entity_t *entity_create(const char *ent_name, const char *weapon_name,
                            float x, float y, float z, int team);
+void entity_destroy(gc_entity_t *e);
 
 #ifdef __cplusplus
 }

@@ -38,6 +38,7 @@ add_executable(gc
     src/game/funstubs.c
     src/game/alloc.c
     src/game/util.c
+    src/game/entity.c
 )
 # Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
 if(WIN32)
