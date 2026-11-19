@@ -11,6 +11,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <ctype.h>
 
 #ifndef _WIN32
 #define strdup(s) gc_strdup(s)
@@ -183,3 +184,85 @@ int gc_vfs_exists(const char *path) {
     g_vfs_error = 0;
     return 0;
 }
+
+/* ---- In-memory file object (the original "current file" struct) ----
+ * Layout from FUN_00412050/FUN_004120a0: +0x08 data, +0x0c size, +0x10 pos. */
+typedef struct {
+    uint8_t *data;   /* +0x08 */
+    uint32_t size;   /* +0x0c */
+    uint32_t pos;    /* +0x10 */
+} vfs_file_t;
+
+static vfs_file_t *g_cur_file = NULL;   /* the one open file (original model) */
+
+/* FUN_00411830(path, flags): open a file into memory. Returns 1 on success.
+ * Headless: read whole file from real FS. Windows build: could mmap/archive. */
+int FUN_00411830(const char *path, unsigned int flags) {
+    (void)flags;
+    if (g_cur_file) { free(g_cur_file->data); free(g_cur_file); g_cur_file = NULL; }
+#ifdef _WIN32
+    HANDLE h = CreateFileA(path, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
+    if (h == INVALID_HANDLE_VALUE) return 0;
+    DWORD sz = GetFileSize(h, NULL);
+    vfs_file_t *f = (vfs_file_t *)calloc(1, sizeof(vfs_file_t));
+    f->data = (uint8_t *)malloc(sz);
+    DWORD got = 0;
+    ReadFile(h, f->data, sz, &got, NULL);
+    CloseHandle(h);
+    f->size = sz; f->pos = 0;
+#else
+    FILE *fp = fopen(path, "rb");
+    if (!fp) return 0;
+    fseek(fp, 0, SEEK_END);
+    long sz = ftell(fp);
+    fseek(fp, 0, SEEK_SET);
+    vfs_file_t *f = (vfs_file_t *)calloc(1, sizeof(vfs_file_t));
+    f->data = (uint8_t *)malloc(sz ? sz : 1);
+    if (fread(f->data, 1, sz, fp) != (size_t)sz) { fclose(fp); free(f->data); free(f); return 0; }
+    fclose(fp);
+    f->size = (uint32_t)sz; f->pos = 0;
+#endif
+    g_cur_file = f;
+    return 1;
+}
+
+/* FUN_00411e20: close current file */
+void FUN_00411e20(void) {
+    if (g_cur_file) { free(g_cur_file->data); free(g_cur_file); g_cur_file = NULL; }
+}
+
+/* FUN_00412050(obj, dst, n): read n bytes at pos. */
+void FUN_00412050(vfs_file_t *f, void *dst, unsigned int n) {
+    if (!f || n == 0) return;
+    if (f->pos + n > f->size) n = f->size - f->pos;
+    if (n == 0) return;
+    memcpy(dst, f->data + f->pos, n);
+    f->pos += n;
+}
+
+/* FUN_004121e0(obj, dst, max): read a line (up to \n), NUL-terminate. */
+void FUN_004121e0(vfs_file_t *f, char *dst, int max) {
+    if (!f || max < 1) { if (dst) dst[0] = 0; return; }
+    int i = 0;
+    while (f->pos < f->size && i < max - 1) {
+        char c = (char)f->data[f->pos++];
+        if (c == '\n') break;
+        if (c == '\r') continue;
+        dst[i++] = c;
+    }
+    dst[i] = 0;
+}
+
+/* FUN_004120a0(obj, dst, max): read a whitespace-delimited token. */
+void FUN_004120a0(vfs_file_t *f, char *dst, int max) {
+    if (!f || max < 1) { if (dst) dst[0] = 0; return; }
+    /* skip leading whitespace */
+    while (f->pos < f->size && isspace(f->data[f->pos])) f->pos++;
+    int i = 0;
+    while (f->pos < f->size && i < max - 1) {
+        char c = (char)f->data[f->pos];
+        if (isspace((unsigned char)c)) break;
+        dst[i++] = f->data[f->pos++];
+    }
+    dst[i] = 0;
+};
