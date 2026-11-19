@@ -62,6 +62,7 @@ typedef struct gc_archive {
 
 static gc_archive_t *g_archive_list = NULL;   /* DAT_0069b688 */
 int g_vfs_error = 0;                          /* DAT_0069b68c */
+static char g_vfs_root[512] = "";             /* headless: prefix for real-FS lookups */
 
 extern void *FUN_005e89be(int size);          /* malloc */
 extern void  FUN_005e89e7(void *ptr);         /* free */
@@ -172,10 +173,13 @@ void gc_vfs_unmount_all(void) {
     }
 }
 
-/* Check if a file exists on the real FS or in any mounted archive.
- * Cleaned from FUN_00412460. */
+/* Check if a file exists on the real FS (with g_vfs_root prefix) or in any
+ * mounted archive. Cleaned from FUN_00412460. */
 int gc_vfs_exists(const char *path) {
-    void *h = GC_OPEN(path);
+    char full[1024];
+    if (g_vfs_root[0]) snprintf(full, sizeof full, "%s/%s", g_vfs_root, path);
+    else snprintf(full, sizeof full, "%s", path);
+    void *h = GC_OPEN(full);
     if (GC_VALID(h)) {
         GC_CLOSE(h);
         return 1;
@@ -195,11 +199,23 @@ typedef struct {
 
 static vfs_file_t *g_cur_file = NULL;   /* the one open file (original model) */
 
+/* Set the VFS root dir (headless/testing): VFS paths resolve as root/path. */
+void gc_vfs_set_root(const char *root) {
+    strncpy(g_vfs_root, root ? root : "", sizeof(g_vfs_root) - 1);
+    g_vfs_root[sizeof(g_vfs_root) - 1] = 0;
+}
+
 /* FUN_00411830(path, flags): open a file into memory. Returns 1 on success.
- * Headless: read whole file from real FS. Windows build: could mmap/archive. */
+ * Headless: read whole file from real FS (with g_vfs_root prefix). */
 int FUN_00411830(const char *path, unsigned int flags) {
     (void)flags;
     if (g_cur_file) { free(g_cur_file->data); free(g_cur_file); g_cur_file = NULL; }
+    char full[1024];
+    if (g_vfs_root[0])
+        snprintf(full, sizeof full, "%s/%s", g_vfs_root, path);
+    else
+        snprintf(full, sizeof full, "%s", path);
+    path = full;
 #ifdef _WIN32
     HANDLE h = CreateFileA(path, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
     if (h == INVALID_HANDLE_VALUE) return 0;
@@ -229,6 +245,13 @@ int FUN_00411830(const char *path, unsigned int flags) {
 /* FUN_00411e20: close current file */
 void FUN_00411e20(void) {
     if (g_cur_file) { free(g_cur_file->data); free(g_cur_file); g_cur_file = NULL; }
+}
+
+/* Access the whole current file buffer (headless convenience). */
+const uint8_t *gc_vfs_current(const uint32_t **size_out) {
+    if (!g_cur_file) { if (size_out) *size_out = NULL; return NULL; }
+    if (size_out) *size_out = &g_cur_file->size;
+    return g_cur_file->data;
 }
 
 /* FUN_00412050(obj, dst, n): read n bytes at pos. */

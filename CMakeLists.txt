@@ -96,5 +96,11 @@ add_executable(pg_dump src/tools/pg_dump.cpp src/game/pg.c)
 # Movie script (.CUT) dumper (reuses sct tree parser)
 add_executable(cut_dump src/tools/cut_dump.cpp src/game/sct.c)
 
+# VFS -> entdb integration test (loads ENTFILES through the real VFS API)
+add_executable(vfs_entdb_test src/tools/vfs_entdb_test.cpp
+    src/game/entdb.c src/game/vfs.c src/game/alloc.c src/game/util.c
+    src/game/sdf.c src/game/sdf_dir.c src/game/funstubs.c)
+# gc.h is C-safe: wrap declarations in extern "C" for C++ TUs
+
 # Decompile script now force-creates functions at callback label addresses
 # (WndProc 0x403280, dialog 0x402970, ...) so they appear in ghidra-out.

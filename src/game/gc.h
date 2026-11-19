@@ -11,6 +11,10 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #ifdef _WIN32
 #include <windows.h>
 #else
@@ -99,10 +103,16 @@ void gc_dx_cleanup(void);
 int  gc_vfs_mount(const char *path, int streaming);
 void gc_vfs_unmount_all(void);
 int  gc_vfs_exists(const char *path);
+void gc_vfs_set_root(const char *root);
+const uint8_t *gc_vfs_current(const uint32_t **size_out);
 extern int g_vfs_error;
 
 /* SDF archive (already done) */
 #include "sdf.h"
 #include "sdf_dir.h"
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* GC_H */

@@ -3,7 +3,7 @@
 Source of truth: `ghidra-out/gc.c` (8754 functions, 394,630 lines, raw Ghidra).
 Cleaned TUs live in `src/game/`. Data formats documented in `docs/`.
 
-Last updated: 2026-11-19 (session: 13 parsers + script engine + entity DB; **gc binary LINKS** via funstubs.c (8596 stubs left); real impls landed: alloc.c (malloc/free), util.c (str/atoi/atof/sprintf/path), vfs.c (file open/read/line/token API); 12 CMake targets build; 12 E2E tools pass).
+Last updated: 2026-11-19 (session: 13 parsers + script engine + entity DB + real alloc/util/vfs/textman impls; **gc binary LINKS** (8595 stubs left) and **VFS->parser data path proven E2E** (vfs_entdb_test: 316 ENTFILES opened via FUN_00411830, parsed, looked up); 13 CMake targets build; 13 E2E tools pass).
 
 ## Status legend
 - ✅ done & tested
