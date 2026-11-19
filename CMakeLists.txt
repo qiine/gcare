@@ -22,6 +22,7 @@ add_executable(gc
     src/game/sdf.c
     src/game/sdf_dir.c
     src/game/textcfg.c
+    src/game/weapon.c
 )
 # Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
 if(WIN32)
@@ -34,6 +35,12 @@ target_link_libraries(gcsdf PRIVATE ZLIB::ZLIB)
 
 # ENT file dumper (textcfg parser E2E tool)
 add_executable(ent_dump src/tools/ent_dump.cpp src/game/textcfg.c)
+
+# WEAPONS.TXT parser E2E tool
+add_executable(weapon_dump src/tools/weapon_dump.cpp src/game/weapon.c)
+
+# MANAGEMENTDATA flat-record dumper (EQUIPMENT.TXT, .ATM)
+add_executable(mgmt_dump src/tools/mgmt_dump.cpp)
 
 # Decompile script now force-creates functions at callback label addresses
 # (WndProc 0x403280, dialog 0x402970, ...) so they appear in ghidra-out.
