@@ -3,7 +3,7 @@
 Source of truth: `ghidra-out/gc.c` (8754 functions, 394,630 lines, raw Ghidra).
 Cleaned TUs live in `src/game/`. Data formats documented in `docs/`.
 
-Last updated: 2026-11-19 (session: **e2e.sh ALL PASS** — 18 tool checks + bulk sweeps over every shipped .MOT/.PG/.CUT/.PRP/.SCT/.SQD/.ENV + 15/15 missions; gc links (8595 stubs, regen via scripts/gen_stubs.py); mission.c loads full missions via VFS; script runtime executes 84/84 START scripts). Known data quirks: LASERPULSE.MOT/.PG, M8/M14.SQD empty.
+Last updated: 2026-11-19 (session: **e2e.sh ALL PASS — 23 checks** incl. bulk sweeps over every shipped data file + 15/15 missions + headless session_test; **headless game loop runs end-to-end** (session.c: M1 loads, START spawns 41 entities, 12 triggers fire, mission ends); gc links (8595 stubs, regen via scripts/gen_stubs.py)). Known data quirks: LASERPULSE.MOT/.PG, M8/M14.SQD empty.
 
 ## Status legend
 - ✅ done & tested
@@ -109,14 +109,14 @@ Recompiled dispatches by command name - 29 commands documented in map-format.md.
 2. **Map/session load** (0x4e0000) — ✅ DONE: mission.c loads all 7 mission file types through the real VFS API; 15/15 campaign missions pass in e2e.sh.
 3. **Script engine** (0x500000) — ✅ parser + dispatcher + runtime done (script.c/scriptrt.c, 84/84 .SCT run via e2e.sh); remaining: real AddEntity/CreateTrigger handlers (need entity/trigger systems)
 4. **Entity/combat** (0x4a0000-0x4dffff) — ✅ FULL HEADLESS LOOP WORKS: session.c loads mission, runs scripts, spawns entities, fires triggers, steps movement (session_test in e2e). entdb 316/316, combat 245/245, triggers 84/84, movement OK. **← remaining**: squad logic, orders (SetDirectOrder/SetBehaviour), combat targeting, netcode sync
-5. **Renderer** (0x520000-0x53ffff) — DirectDraw. .MOD binary model format partially decoded (header+name+verts). **← after entity**
+5. **Renderer** (0x520000-0x53ffff) — DirectDraw (Windows-only; can't test headless). .SWD texture path mapped (pixels + .PAL palette + sibling .TGA dims, FUN_00521420); .MOD binary partially decoded. **← next major**
 4. **Entity/combat** (0x4a0000-0x4dffff) — the actual RTS gameplay.
 3. **Script engine** (0x500000) — mission trigger logic (CreateTrigger TeamEnterArea/Random...).
 4. **Entity/combat** (0x4a0000-0x4dffff) — the actual RTS gameplay.
 5. **Renderer** (0x520000-0x53ffff) — DirectDraw, biggest visual payoff. Windows-only.
-6. **UI/menus** (0x440000-0x47ffff) — dialogs, lobby.
+6. **UI/menus** (0x440000-0x47ffff) — dialogs, lobby (MFC-based; replace with own UI or keep MFC on Windows).
 7. **Audio** — dsound wrappers + .WAV/.MPD playback.
-8. **Netcode** — replace Titan/WON with own impl (or stub for single-player).
+8. **Netcode** — replace Titan/WON (0x580000-0x5bffff) with own impl or stub for single-player. Single-player path already works headless.
 9. **Replace third-party**: ImageMagick -> stb_image, ad API -> drop, HTTP -> own/skip.
 
 ## 5. Build targets
