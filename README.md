@@ -81,10 +81,11 @@ from the real `Data0.sdf`.
 | Component | Status |
 |---|---|
 | SDF archive format RE | done, spec in `docs/sdf-format.md` |
+| ENT entity config format | done, spec in `docs/ent-format.md`, parser in `src/game/textcfg.c` (316/316 files parse) |
 | `gcsdf` extractor tool (C++) | done, extracts all 10 archives |
 | SDF parser in game code (`sdf.c`, `sdf_dir.c`) | done, tested against real data |
 | Ghidra headless decompile pipeline | done (`scripts/DecompileAll.java`) |
-| Game recompilation (`gc`) | in progress: core loop cleaned (`gc.h`, `winmain.c`, `gameloop.c`, `render.c`), compiles clean on Linux headless; remaining ~8600 FUN_ stubs to clean TU by TU |
+| Game recompilation (`gc`) | in progress: core loop + VFS + dxinit + gamedata + textcfg cleaned (`gc.h`, `winmain.c`, `gameloop.c`, `render.c`, `vfs.c`, `dxinit.c`, `gamedata.c`, `textcfg.c`), compiles clean on Linux headless; remaining ~8600 FUN_ stubs to clean TU by TU |
 
 ---
 

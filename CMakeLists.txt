@@ -16,8 +16,12 @@ add_executable(gc
     src/game/winmain.c
     src/game/gameloop.c
     src/game/render.c
+    src/game/gamedata.c
+    src/game/dxinit.c
+    src/game/vfs.c
     src/game/sdf.c
     src/game/sdf_dir.c
+    src/game/textcfg.c
 )
 # Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
 if(WIN32)
@@ -27,3 +31,9 @@ endif()
 # SDF archive extractor tool
 add_executable(gcsdf src/tools/sdf_extract.cpp src/game/sdf.c src/game/sdf_dir.c)
 target_link_libraries(gcsdf PRIVATE ZLIB::ZLIB)
+
+# ENT file dumper (textcfg parser E2E tool)
+add_executable(ent_dump src/tools/ent_dump.cpp src/game/textcfg.c)
+
+# Decompile script now force-creates functions at callback label addresses
+# (WndProc 0x403280, dialog 0x402970, ...) so they appear in ghidra-out.

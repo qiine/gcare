@@ -88,6 +88,19 @@ bool gc_update(void *app);
 /* Render / device reset (FUN_00403f20) */
 bool gc_render(void);
 
+/* Game data locator (FUN_00403620) - find install dir, validate SDFs */
+bool gc_locate_gamedata(const char *cmdline);
+
+/* DirectX runtime loader (FUN_004201d0) */
+int  gc_dx_check(void);
+void gc_dx_cleanup(void);
+
+/* Virtual file system (FUN_00410dc0/FUN_00412460/FUN_004128e0) */
+int  gc_vfs_mount(const char *path, int streaming);
+void gc_vfs_unmount_all(void);
+int  gc_vfs_exists(const char *path);
+extern int g_vfs_error;
+
 /* SDF archive (already done) */
 #include "sdf.h"
 #include "sdf_dir.h"
