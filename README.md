@@ -13,14 +13,14 @@ inspired by decomp projects like zeldaret/tp.
   cargo run -- "/path/to/Ground Control Anthology/data/Data0.sdf" out
   ```
 
-- **Ghidra headless pipeline**: `scripts/DecompileAll.py` (PyGhidra) decompiles
-  a PE to C via the nix Ghidra 12.2 package.
+- **Ghidra headless pipeline**: `scripts/DecompileAll.java` decompiles a PE
+  to C via the nix Ghidra 12.2 package.
 
 ## Layout
 
 - `src/` - Rust tool (`sdf.rs` = format parser, `main.rs` = CLI)
 - `docs/sdf-format.md` - the reverse engineered SDF format spec
-- `scripts/` - Ghidra headless scripts (Python/PyGhidra)
+- `scripts/` - Ghidra headless scripts
 - `ghidra-out/` - decompiled reference C (SDFextract.exe, gc.exe)
 - `extracted/` - unpacked game data (gitignored)
 
