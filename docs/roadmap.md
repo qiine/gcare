@@ -27,6 +27,7 @@ Last updated: 2026-11-19 (session: 9 parsers + script engine + entity DB, all E2
 | `script.c` | script engine: SCRIPT blocks -> action lists, name-based dispatch | ✅ 24/24 .SCT (M1: 55 scripts, START=17 actions) |
 | `entdb.c` | entity def DB (.ENT -> typed gc_entdef_t) | ✅ 316/316 DARKCONS0 ENTFILES (104 squads, 212 buildings) |
 | `mot.c` | LightWave motion .MOT (LWMO text) | ✅ 1737/1738 (LASERPULSE.MOT is a headerless variant) |
+| `pg.c` | particle generator .PG (TEXTURE + BEGIN_PHASE blocks) | ✅ 1429/1430 (LASERPULSE.PG is a mislabeled .MOT) |
 
 Script engine (0x500000) original: FUN_00515430 = script-block parser (to
 ENDSCRIPT, FUN_00519100 per command via numeric ID table at 0x685984,
@@ -79,7 +80,7 @@ Recompiled dispatches by command name - 29 commands documented in map-format.md.
 | .MOD | 2305 | entity model binary: 12B zero + dims + name x2 + mesh data (parser FUN_00449df0 area / anim struct 0xd8) | 🟡 partially decoded |
 | .MPD | 1741 | music/voice, custom (starts 17 10 1b 41 ff f3...) = MP3-ish | ⬜ |
 | .MOT | 1738 | LightWave motion "LWMO" text: magic, version, channels, frames, then per-frame (5 ints + 9 floats) | ✅ mot.c 1737/1738 |
-| .PG | 1430 | particle gen, text "TEXTURE ..." | 🟡 textcfg |
+| .PG | 1430 | particle gen text: TEXTURE/ANIM_TIME/V0/VMAX/BEGIN_PHASE... | ✅ pg.c 1429/1430 |
 | .ENT | 856 | entity defs, token text | ✅ textcfg done (316/316) |
 | WEAPONS.TXT | 1 | 245 weapon defs, BEGIN WEAPON/MOVER/REPTYPE | ✅ weapon.c (245/245) |
 | .ATM / EQUIPMENT.TXT | ~120 | attribute modifiers / equipment records | ✅ mgmt_dump (flat key-line records) |

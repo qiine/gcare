@@ -33,6 +33,7 @@ add_executable(gc
     src/game/script.c
     src/game/entdb.c
     src/game/mot.c
+    src/game/pg.c
 )
 # Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
 if(WIN32)
@@ -78,6 +79,9 @@ add_executable(entdb_dump src/tools/entdb_dump.cpp src/game/entdb.c)
 
 # LightWave motion (.MOT) dumper
 add_executable(mot_dump src/tools/mot_dump.cpp src/game/mot.c)
+
+# Particle generator (.PG) dumper
+add_executable(pg_dump src/tools/pg_dump.cpp src/game/pg.c)
 
 # Decompile script now force-creates functions at callback label addresses
 # (WndProc 0x403280, dialog 0x402970, ...) so they appear in ghidra-out.
