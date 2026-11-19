@@ -3,7 +3,7 @@
 Source of truth: `ghidra-out/gc.c` (8754 functions, 394,630 lines, raw Ghidra).
 Cleaned TUs live in `src/game/`. Data formats documented in `docs/`.
 
-Last updated: 2026-11-19 (session: data-parser sprint — 6 new parsers, all E2E-verified).
+Last updated: 2026-11-19 (session: 9 parsers + script engine + entity DB, all E2E-verified; 17 TUs compile -Wall -Wextra clean; 10 E2E tools pass).
 
 ## Status legend
 - ✅ done & tested
@@ -96,7 +96,8 @@ Recompiled dispatches by command name - 29 commands documented in map-format.md.
 1. ~~**Data parsers** (0x420000-0x43ffff)~~ — ✅ DONE: ENT/WEAPONS/EQUIPMENT/ATM/TEC/LOC/PRP/SCT/SQD all parse E2E.
 2. **Map/session load** (0x4e0000) — ✅ all mission file formats parsed/decoded E2E (.SLP/.MAP binary, .SCT/.SQD/.PRP/.ENV/.MIS text). Remaining: wire into C loaders.
 3. **Script engine** (0x500000) — ✅ parser+dispatch done (script.c, 24/24 .SCT); remaining: per-command handlers (AddEntity/CreateTrigger/...), trigger runtime
-4. **Entity/combat** (0x4a0000-0x4dffff) — 🟡 entdb.c done (316/316); CL_Entity::Create = FUN_004bb4f0 (struct: vtable@0, ent@4, weapon@8, rand@0x18, team@0x20, pos@0x44, pos_copy@0x78, size>=0xd8). **← in progress**: entity_create, movement, combat
+4. **Entity/combat** (0x4a0000-0x4dffff) — 🟡 entdb.c done (316/316 typed defs); entity.h struct layout mapped (vtable@0, ent@4, weapon@8, rand@0x18, team@0x20, pos@0x44, pos_copy@0x78, size>=0xd8, vtable PTR_FUN_00611fe4). **← in progress**: entity_create/movement/combat TUs
+5. **Renderer** (0x520000-0x53ffff) — DirectDraw. .MOD binary model format partially decoded (header+name+verts). **← after entity**
 4. **Entity/combat** (0x4a0000-0x4dffff) — the actual RTS gameplay.
 3. **Script engine** (0x500000) — mission trigger logic (CreateTrigger TeamEnterArea/Random...).
 4. **Entity/combat** (0x4a0000-0x4dffff) — the actual RTS gameplay.
