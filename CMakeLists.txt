@@ -28,6 +28,7 @@ add_executable(gc
     src/game/prp.c
     src/game/sct.c
     src/game/sqd.c
+    src/game/env.c
 )
 # Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
 if(WIN32)
@@ -61,6 +62,9 @@ add_executable(sct_dump src/tools/sct_dump.cpp src/game/sct.c)
 
 # Squad file (.SQD) dumper
 add_executable(sqd_dump src/tools/sqd_dump.cpp src/game/sqd.c)
+
+# Mission environment (.ENV) dumper
+add_executable(env_dump src/tools/env_dump.cpp src/game/env.c)
 
 # Decompile script now force-creates functions at callback label addresses
 # (WndProc 0x403280, dialog 0x402970, ...) so they appear in ghidra-out.
