@@ -17,6 +17,7 @@ Cleaned TUs live in `src/game/`. Data formats documented in `docs/`.
 | `weapon.c` | WEAPONS.TXT parser (WeaponData::Load FUN_00425b50) | ✅ 245/245 weapons, E2E exit 0 |
 | `tec.c` | tech tree .TEC parser | ✅ DEFAULT/MULTIPLAYER/DEFAULTX parse (12/6/12 levels) |
 | `loc.c` | localization .LOC parser (id TAB text, multi-line) | ✅ 18/18 shipped .LOC files |
+| `prp.c` | map props .PRP parser (PROP blocks) | ✅ 24/24 shipped .PRP files |
 | `winmain.c` | FUN_00404210 + entry | 🟡 structure clean, calls FUN_ stubs |
 | `gameloop.c` | FUN_004018a0 state machine | 🟡 |
 | `render.c` | FUN_00403f20 device/resolution | 🟡 |
@@ -25,7 +26,7 @@ Cleaned TUs live in `src/game/`. Data formats documented in `docs/`.
 | `vfs.c` | FUN_00410dc0/00412460/004128e0 archive mount | 🟡 |
 | `main.cpp` | entry: WinMain (Win) / SDF tests (Linux) | ✅ |
 
-**Tools** (E2E against shipped data): `ent_dump` (316 ENT), `weapon_dump` (245 weapons), `mgmt_dump` (EQUIPMENT.TXT/*.ATM), `tec_dump` (3 .TEC), `loc_dump` (18 .LOC).
+**Tools** (E2E against shipped data): `ent_dump` (316 ENT), `weapon_dump` (245 weapons), `mgmt_dump` (EQUIPMENT.TXT/*.ATM), `tec_dump` (3 .TEC), `loc_dump` (18 .LOC), `prp_dump` (24 .PRP).
 
 **Key parsing insight**: keys are read as whitespace *tokens* (FUN_005e8980), values as whole *lines* (FUN_004121e0) — multi-word values like "TACTICAL BOMBS" are single lines. `//` comments to EOL. BEGIN <TYPE> starts a section; within WEAPON blocks the key order is fixed.
 
@@ -70,6 +71,7 @@ Cleaned TUs live in `src/game/`. Data formats documented in `docs/`.
 | .ATM / EQUIPMENT.TXT | ~120 | attribute modifiers / equipment records | ✅ mgmt_dump (flat key-line records) |
 | .TEC | 4 | tech tree ([TECHLEVEL N CATEGORY] lists) | ✅ tec.c (all shipped .TEC files) |
 | .LOC | 117 | localization (id TAB text, multi-line) | ✅ loc.c (18/18 in DARKCONS0) |
+| .PRP | 108 | map props (PROP blocks: model/collision/pos/rot) | ✅ prp.c (24/24 sampled) |
 | .TXT/.SQD/.LOC/.PRP/.ENV/.OBD/.OBN/.ATM/.DSC/.SES/.CUT/.MS2 | ~2500 | token text configs | 🟡 textcfg ready |
 | .MAP | 79 | GenEd binary, 1024x1024x16B grid | ⬜ format noted |
 | .SLP/.MIS/.SE2/.TEM/.MBX/.SCT/.OBN | ~600 | mission binary/text mix | ⬜ |
@@ -78,9 +80,9 @@ Cleaned TUs live in `src/game/`. Data formats documented in `docs/`.
 
 ## 4. Suggested order of attack
 
-1. **Data parsers** (0x420000-0x43ffff) — textcfg is ready, just needs key tables per file type. Fast wins, unblocks everything.
-2. **Map/session load** (0x4e0000) — .MAP grid + .PRP placements + scripts. Core gameplay data path.
-3. **Script engine** (0x500000) — mission logic.
+1. ~~**Data parsers** (0x420000-0x43ffff)~~ — ✅ DONE: ENT/WEAPONS/EQUIPMENT/ATM/TEC/LOC/PRP all parse E2E. Remaining: SOUNDS.TXT/TEXTURES.TXT tables, .SCT script files, .SQD squads.
+2. **Map/session load** (0x4e0000) — .MAP binary grid + .SLP/.MIS/.ENV loaders + .SCT script parser. Core gameplay data path. **← next**
+3. **Script engine** (0x500000) — mission trigger logic (CreateTrigger TeamEnterArea/Random...).
 4. **Entity/combat** (0x4a0000-0x4dffff) — the actual RTS gameplay.
 5. **Renderer** (0x520000-0x53ffff) — DirectDraw, biggest visual payoff. Windows-only.
 6. **UI/menus** (0x440000-0x47ffff) — dialogs, lobby.

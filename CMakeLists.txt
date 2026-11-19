@@ -25,6 +25,7 @@ add_executable(gc
     src/game/weapon.c
     src/game/tec.c
     src/game/loc.c
+    src/game/prp.c
 )
 # Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
 if(WIN32)
@@ -49,6 +50,9 @@ add_executable(tec_dump src/tools/tec_dump.cpp src/game/tec.c)
 
 # Localization (.LOC) dumper
 add_executable(loc_dump src/tools/loc_dump.cpp src/game/loc.c)
+
+# Map props (.PRP) dumper
+add_executable(prp_dump src/tools/prp_dump.cpp src/game/prp.c)
 
 # Decompile script now force-creates functions at callback label addresses
 # (WndProc 0x403280, dialog 0x402970, ...) so they appear in ghidra-out.
