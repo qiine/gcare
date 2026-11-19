@@ -1,0 +1,83 @@
+# RE roadmap: what's done, what's left
+
+Source of truth: `ghidra-out/gc.c` (8754 functions, 394,630 lines, raw Ghidra).
+Cleaned TUs live in `src/game/`. Data formats documented in `docs/`.
+
+## Status legend
+- ✅ done & tested
+- 🟡 cleaned skeleton, deps still FUN_ stubs
+- ⬜ raw decomp only
+
+## 1. Infrastructure (src/game/)
+
+| TU | Origin | Status |
+|---|---|---|
+| `sdf.c` / `sdf_dir.c` | SDF archive format | ✅ tested vs real Data0.sdf vectors |
+| `textcfg.c` | token parser (FUN_005e8980 pattern) | ✅ 316/316 ENT files parse |
+| `winmain.c` | FUN_00404210 + entry | 🟡 structure clean, calls FUN_ stubs |
+| `gameloop.c` | FUN_004018a0 state machine | 🟡 |
+| `render.c` | FUN_00403f20 device/resolution | 🟡 |
+| `gamedata.c` | FUN_00403620 data locator | 🟡 |
+| `dxinit.c` | FUN_004201d0 ddraw/dsound/dinput load | 🟡 Win32-only |
+| `vfs.c` | FUN_00410dc0/00412460/004128e0 archive mount | 🟡 |
+| `main.cpp` | entry: WinMain (Win) / SDF tests (Linux) | ✅ |
+
+## 2. Engine subsystems by address block (8754 funcs total)
+
+| Range | ~funcs | Lines | Subsystem | Status |
+|---|---|---|---|---|
+| 0x400000-0x41ffff | 398 | 28k | bootstrap, file I/O, SDF, ENT parser, DX check | 🟡 partial |
+| 0x420000-0x43ffff | 443 | 23k | data parsers: weapons/equipment/ENT/ATM configs | ⬜ (textcfg ready) |
+| 0x440000-0x45ffff | 333 | 25k | UI dialogs, LWO model parser (BEGIN_LOD/PARTICLE), briefing | ⬜ |
+| 0x460000-0x47ffff | 351 | 19k | MP lobby UI, dropship loadout, GameSpy (GCCL/GCSV) | ⬜ |
+| 0x480000-0x49ffff | 375 | 19k | patch system, WON backend, CD-key, setup | ⬜ |
+| 0x4a0000-0x4bffff | 397 | 23k | game session: CL_Entity, CL_Projectile, orders (DEPLOY/SCOUT/PATROL) | ⬜ |
+| 0x4c0000-0x4dffff | 556 | 22k | combat, effects, hit models, IGMessageQueue | ⬜ |
+| 0x4e0000-0x4fffff | 603 | 25k | map load (.MAP/.SLP/.PRP/.MIS), attribute modifiers, scripts, netcode | ⬜ (format doc done) |
+| 0x500000-0x51ffff | 346 | 22k | mission script engine (ATTACK/DEFEND/Guard...) | ⬜ |
+| 0x520000-0x53ffff | 259 | 22k | DirectDraw renderer: surfaces, textures, display modes | ⬜ |
+| 0x540000-0x55ffff | 707 | 31k | **third-party: WON ad API** + kernel32 wrappers | ⬜ skip/replace |
+| 0x560000-0x57ffff | 409 | 24k | **third-party: ImageMagick** (GIF/BMP/JPG decode) | ⬜ use system lib |
+| 0x580000-0x59ffff | 1028 | 31k | **third-party: HTTP client + Titan net lib + PK crypto** | ⬜ replace |
+| 0x5a0000-0x5bffff | 1326 | 36k | **third-party: WON/Titan multiplayer protocol** | ⬜ replace |
+| 0x5c0000-0x5dffff | 735 | 28k | event log, XAudio, win32 wrappers | ⬜ |
+| 0x5e0000-0x5fffff | 488 | 16k | **MSVC/MFC runtime** (Afx*, CRT, exceptions) | ❌ never recompile |
+
+~3600 funcs are third-party/runtime (0x54-0x5f) — replace with system libs or drop.
+~5100 funcs are actual game code to clean.
+
+## 3. Asset formats (28,280 files in extracted/)
+
+| Format | Count | Magic / notes | Parser status |
+|---|---|---|---|
+| .TGA | 6858 | standard TGA (heightmap/lightmap/minimap) | ⬜ trivial |
+| .SWD | 3682 | custom swizzled/encrypted texture | ⬜ RE needed |
+| .PAL | 3666 | palette (with .SWD) | ⬜ |
+| .WAV | 3406 | RIFF WAVE | ✅ standard |
+| .MOD | 2305 | entity model, binary (floats after 16-byte header) | ⬜ RE needed |
+| .MPD | 1741 | music/voice, custom (starts 17 10 1b 41 ff f3...) = MP3-ish | ⬜ |
+| .MOT | 1738 | LightWave motion "LWMO\r\n" | ⬜ text-ish |
+| .PG | 1430 | particle gen, text "TEXTURE ..." | 🟡 textcfg |
+| .ENT | 856 | entity defs, token text | ✅ textcfg done |
+| .TXT/.SQD/.LOC/.PRP/.ENV/.OBD/.OBN/.ATM/.DSC/.SES/.CUT/.MS2 | ~2500 | token text configs | 🟡 textcfg ready |
+| .MAP | 79 | GenEd binary, 1024x1024x16B grid | ⬜ format noted |
+| .SLP/.MIS/.SE2/.TEM/.MBX/.SCT/.OBN | ~600 | mission binary/text mix | ⬜ |
+| .LWO | few | LightWave 3D "FORM...LWOB" | ✅ standard |
+| .JPG | 66 | standard JPEG | ✅ standard |
+
+## 4. Suggested order of attack
+
+1. **Data parsers** (0x420000-0x43ffff) — textcfg is ready, just needs key tables per file type. Fast wins, unblocks everything.
+2. **Map/session load** (0x4e0000) — .MAP grid + .PRP placements + scripts. Core gameplay data path.
+3. **Script engine** (0x500000) — mission logic.
+4. **Entity/combat** (0x4a0000-0x4dffff) — the actual RTS gameplay.
+5. **Renderer** (0x520000-0x53ffff) — DirectDraw, biggest visual payoff. Windows-only.
+6. **UI/menus** (0x440000-0x47ffff) — dialogs, lobby.
+7. **Audio** — dsound wrappers + .WAV/.MPD playback.
+8. **Netcode** — replace Titan/WON with own impl (or stub for single-player).
+9. **Replace third-party**: ImageMagick -> stb_image, ad API -> drop, HTTP -> own/skip.
+
+## 5. Build targets
+
+- Linux headless: compiles now (tests only). Needs renderer/audio stubs to run.
+- Windows mingw: full game possible once DirectDraw TUs are cleaned.
