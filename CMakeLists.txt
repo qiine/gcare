@@ -44,6 +44,7 @@ add_executable(gc
     src/game/mission.c
     src/game/combat.c
     src/game/trigger.c
+    src/game/session.c
 )
 # Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
 if(WIN32)
@@ -119,6 +120,15 @@ target_link_libraries(trigger_test PRIVATE m)
 # Entity movement test
 add_executable(move_test src/tools/move_test.cpp src/game/entity.c src/game/entdb.c src/game/globals.c)
 target_link_libraries(move_test PRIVATE m)
+
+# Full headless session test (load mission, run scripts, step frames)
+add_executable(session_test src/tools/session_test.cpp
+    src/game/session.c src/game/mission.c src/game/scriptrt.c src/game/script.c
+    src/game/sct.c src/game/trigger.c src/game/entdb.c src/game/entity.c
+    src/game/env.c src/game/prp.c src/game/sqd.c src/game/vfs.c
+    src/game/alloc.c src/game/util.c src/game/globals.c
+    src/game/sdf.c src/game/sdf_dir.c src/game/funstubs.c)
+target_link_libraries(session_test PRIVATE m)
 
 # Full mission loader test (all mission file types via VFS)
 add_executable(mission_dump src/tools/mission_dump.cpp
