@@ -1,6 +1,8 @@
 # Official GC SDK reference docs
 
-Copied from `Complete GC SDK/` (gitignored, contains upstream binaries).
+Copied from the local SDK copy (gitignored, contains upstream binaries):
+- repo-local: `Complete GC SDK/`
+- also at: `/home/qm/Personal/Assets/Software/RepoHub/Tools/Media/VideoGames/GroundControl/Complete GC SDK/`
 These are the original Massive Entertainment SDK documents:
 
 | File | Tool | Notes |
