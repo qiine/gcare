@@ -3,7 +3,7 @@
 Source of truth: `ghidra-out/gc.c` (8754 functions, 394,630 lines, raw Ghidra).
 Cleaned TUs live in `src/game/`. Data formats documented in `docs/`.
 
-Last updated: 2026-11-19 (session: 9 parsers + script engine + entity DB, all E2E-verified; 17 TUs compile -Wall -Wextra clean; 10 E2E tools pass).
+Last updated: 2026-11-19 (session: 13 parsers + script engine + entity DB; **gc binary LINKS** via auto-generated funstubs.c (8609 FUN_ stubs); 12 CMake targets build; 12 E2E tools pass).
 
 ## Status legend
 - ✅ done & tested
@@ -41,6 +41,7 @@ Recompiled dispatches by command name - 29 commands documented in map-format.md.
 | `dxinit.c` | FUN_004201d0 ddraw/dsound/dinput load | 🟡 Win32-only |
 | `vfs.c` | FUN_00410dc0/00412460/004128e0 archive mount | 🟡 |
 | `main.cpp` | entry: WinMain (Win) / SDF tests (Linux) | ✅ |
+| `funstubs.c` | auto-generated stubs for all 8609 decompiled FUN_ (from ghidra-out/gc.c) | ✅ gc binary links; replace TU by TU |
 
 **Tools** (E2E against shipped data): `ent_dump` (316 ENT), `weapon_dump` (245 weapons), `mgmt_dump` (EQUIPMENT.TXT/*.ATM), `tec_dump` (3 .TEC), `loc_dump` (18 .LOC), `prp_dump` (24 .PRP), `sct_dump` (24 .SCT).
 
@@ -113,5 +114,6 @@ Recompiled dispatches by command name - 29 commands documented in map-format.md.
 
 ## 5. Build targets
 
-- Linux headless: compiles now (tests only). Needs renderer/audio stubs to run.
+- Linux headless: ✅ `cmake -B build && cmake --build build` builds all 12 targets; `gc` runs SDF vector tests. ZLIB optional (only gcsdf needs it).
 - Windows mingw: full game possible once DirectDraw TUs are cleaned.
+- **Linking strategy**: `funstubs.c` defines every FUN_ as a no-op so the binary links today; each cleaned TU replaces its stubs with real code.

@@ -8,7 +8,8 @@ project(GroundControlRE C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(ZLIB REQUIRED)
+# ZLIB is only needed by the gcsdf extractor tool, not by the game itself.
+find_package(ZLIB QUIET)
 
 # Recompiled game binary
 add_executable(gc
@@ -34,15 +35,20 @@ add_executable(gc
     src/game/entdb.c
     src/game/mot.c
     src/game/pg.c
+    src/game/funstubs.c
 )
 # Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
 if(WIN32)
     target_link_libraries(gc PRIVATE user32 gdi32)
 endif()
 
-# SDF archive extractor tool
-add_executable(gcsdf src/tools/sdf_extract.cpp src/game/sdf.c src/game/sdf_dir.c)
-target_link_libraries(gcsdf PRIVATE ZLIB::ZLIB)
+# SDF archive extractor tool (needs zlib)
+if(ZLIB_FOUND)
+    add_executable(gcsdf src/tools/sdf_extract.cpp src/game/sdf.c src/game/sdf_dir.c)
+    target_link_libraries(gcsdf PRIVATE ZLIB::ZLIB)
+else()
+    message(STATUS "ZLIB not found - skipping gcsdf target")
+endif()
 
 # ENT file dumper (textcfg parser E2E tool)
 add_executable(ent_dump src/tools/ent_dump.cpp src/game/textcfg.c)
