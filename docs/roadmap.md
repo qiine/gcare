@@ -3,7 +3,7 @@
 Source of truth: `ghidra-out/gc.c` (8754 functions, 394,630 lines, raw Ghidra).
 Cleaned TUs live in `src/game/`. Data formats documented in `docs/`.
 
-Last updated: 2026-11-19 (session: 13 parsers + script engine + entity DB + real alloc/util/vfs/textman impls; **gc binary LINKS** (8595 stubs left) and **VFS->parser data path proven E2E** (vfs_entdb_test: 316 ENTFILES opened via FUN_00411830, parsed, looked up); 13 CMake targets build; 13 E2E tools pass).
+Last updated: 2026-11-19 (session: **scripts/e2e.sh = repeatable regression suite, ALL E2E PASS** — 17 tool checks + bulk sweeps over every shipped .MOT/.PG/.CUT/.PRP/.SCT/.SQD/.ENV; gc links with 8595 stubs; VFS->parser data path proven; 13 CMake targets). Known data quirks: LASERPULSE.MOT (headerless), LASERPULSE.PG (mislabeled .MOT), M8/M14.SQD (empty zlib).
 
 ## Status legend
 - ✅ done & tested
