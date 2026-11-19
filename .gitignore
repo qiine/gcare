@@ -1,10 +1,13 @@
-/target
 /build
 /build-*
+/target
 /.cargo-home
+/result
+/result-*
 /.ghidra-config
 /ghidra-proj
 /ghidra-*.log
 /out
 /extracted
 /ghidra-out
+/Complete GC SDK
