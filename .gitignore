@@ -1,4 +1,6 @@
 /target
+/build
+/build-*
 /.cargo-home
 /.ghidra-config
 /ghidra-proj
