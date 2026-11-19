@@ -43,6 +43,7 @@ add_executable(gc
     src/game/scriptrt.c
     src/game/mission.c
     src/game/combat.c
+    src/game/trigger.c
 )
 # Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
 if(WIN32)
@@ -105,6 +106,11 @@ add_executable(scriptrt_dump src/tools/scriptrt_dump.cpp src/game/scriptrt.c src
 # Combat test: fire all weapons, step projectiles
 add_executable(combat_test src/tools/combat_test.cpp src/game/combat.c src/game/weapon.c)
 target_link_libraries(combat_test PRIVATE m)
+
+# Trigger runtime test
+add_executable(trigger_test src/tools/trigger_test.cpp
+    src/game/trigger.c src/game/scriptrt.c src/game/script.c src/game/sct.c)
+target_link_libraries(trigger_test PRIVATE m)
 
 # Full mission loader test (all mission file types via VFS)
 add_executable(mission_dump src/tools/mission_dump.cpp

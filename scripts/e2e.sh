@@ -32,6 +32,13 @@ run sct_dump            "$BUILD/sct_dump" "$M1/M1.SCT"
 run scriptrt_dump       "$BUILD/scriptrt_dump" "$M1/M1.SCT"
 run mission_dump        "$BUILD/mission_dump" extracted/DARKCONS0.sdf M1
 run combat_test         "$BUILD/combat_test" "$MG/WEAPONS.TXT"
+run trigger_test        "$BUILD/trigger_test" "$M1/M1.SCT"
+bulk_trig() { tot=0; ok=0;
+    while IFS= read -r f; do tot=$((tot+1)); "$BUILD/trigger_test" "$f" > /dev/null 2>&1 && ok=$((ok+1)); done <<EOF
+$(find extracted -name '*.SCT')
+EOF
+    echo "bulk triggers .SCT: $ok/$tot"; [ "$ok" = "$tot" ] || fail=1; }
+bulk_trig
 run script_dump         "$BUILD/script_dump" "$M1/M1.SCT"
 run sqd_dump            "$BUILD/sqd_dump" "$M1/M1.SQD"
 run env_dump            "$BUILD/env_dump" "$M1/M1.ENV"
