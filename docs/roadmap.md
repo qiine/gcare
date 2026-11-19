@@ -3,7 +3,7 @@
 Source of truth: `ghidra-out/gc.c` (8754 functions, 394,630 lines, raw Ghidra).
 Cleaned TUs live in `src/game/`. Data formats documented in `docs/`.
 
-Last updated: 2026-11-19 (session: **scripts/e2e.sh = repeatable regression suite, ALL E2E PASS** — 17 tool checks + bulk sweeps over every shipped .MOT/.PG/.CUT/.PRP/.SCT/.SQD/.ENV; gc links with 8595 stubs; VFS->parser data path proven; 13 CMake targets). Known data quirks: LASERPULSE.MOT (headerless), LASERPULSE.PG (mislabeled .MOT), M8/M14.SQD (empty zlib).
+Last updated: 2026-11-19 (session: **e2e.sh ALL PASS** — 18 tool checks + bulk sweeps over every shipped .MOT/.PG/.CUT/.PRP/.SCT/.SQD/.ENV + 15/15 missions; gc links (8595 stubs, regen via scripts/gen_stubs.py); mission.c loads full missions via VFS; script runtime executes 84/84 START scripts). Known data quirks: LASERPULSE.MOT/.PG, M8/M14.SQD empty.
 
 ## Status legend
 - ✅ done & tested
@@ -118,4 +118,4 @@ Recompiled dispatches by command name - 29 commands documented in map-format.md.
 
 - Linux headless: ✅ `cmake -B build && cmake --build build` builds all 12 targets; `gc` runs SDF vector tests. ZLIB optional (only gcsdf needs it).
 - Windows mingw: full game possible once DirectDraw TUs are cleaned.
-- **Linking strategy**: `funstubs.c` defines every FUN_ as a no-op so the binary links today; each cleaned TU replaces its stubs with real code.
+- **Linking strategy**: `scripts/gen_stubs.py` regenerates `funstubs.c` (no-op per FUN_ without a real impl; REAL_IMPL list in the script). Binary links today; each cleaned TU moves a FUN_ from stub to real.
