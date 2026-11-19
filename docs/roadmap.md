@@ -21,6 +21,7 @@ Last updated: 2026-11-19 (session: data-parser sprint — 6 new parsers, all E2E
 | `loc.c` | localization .LOC parser (id TAB text, multi-line) | ✅ 18/18 shipped .LOC files |
 | `prp.c` | map props .PRP parser (PROP blocks) | ✅ 24/24 shipped .PRP files |
 | `sct.c` | mission script .SCT indented token-tree parser | ✅ 24/24 shipped .SCT files |
+| `sqd.c` | squad .SQD parser ([FORCE] + SQUAD records) | ✅ 76/76 non-empty (M8/M14 are empty zlib streams) |
 | `winmain.c` | FUN_00404210 + entry | 🟡 structure clean, calls FUN_ stubs |
 | `gameloop.c` | FUN_004018a0 state machine | 🟡 |
 | `render.c` | FUN_00403f20 device/resolution | 🟡 |
@@ -83,8 +84,8 @@ Last updated: 2026-11-19 (session: data-parser sprint — 6 new parsers, all E2E
 
 ## 4. Suggested order of attack
 
-1. ~~**Data parsers** (0x420000-0x43ffff)~~ — ✅ DONE: ENT/WEAPONS/EQUIPMENT/ATM/TEC/LOC/PRP/SCT all parse E2E. Remaining: SOUNDS.TXT/TEXTURES.TXT tables, .SQD squads.
-2. **Map/session load** (0x4e0000) — 🟡 .SLP (512x512 slope grid) + .MAP (128x128 grid + names) layouts decoded; .SCT tree parser done. Remaining: wire loaders into C, .SQD parser, .MIS/.ENV loaders. **← in progress**
+1. ~~**Data parsers** (0x420000-0x43ffff)~~ — ✅ DONE: ENT/WEAPONS/EQUIPMENT/ATM/TEC/LOC/PRP/SCT/SQD all parse E2E.
+2. **Map/session load** (0x4e0000) — 🟡 .SLP/.MAP binary layouts decoded + .SCT/.SQD/.PRP parsers done. Remaining: .MIS/.ENV loaders in C, wire SetupWorld, then entity/combat. **← in progress**
 3. **Script engine** (0x500000) — mission trigger logic (CreateTrigger TeamEnterArea/Random...).
 4. **Entity/combat** (0x4a0000-0x4dffff) — the actual RTS gameplay.
 5. **Renderer** (0x520000-0x53ffff) — DirectDraw, biggest visual payoff. Windows-only.
