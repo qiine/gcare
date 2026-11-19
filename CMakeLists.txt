@@ -5,8 +5,25 @@ project(GroundControlRE C CXX)
 # Reference binary for comparison: the original gc.exe (not included).
 # Windows 10/11 cross builds use a mingw toolchain file (toolchain-mingw.cmake).
 
-# Original was MSVC6-era C++98; local gcc needs >= C++11 for its own headers.
-set(CMAKE_CXX_STANDARD 11)
-set(CMAKE_CXX_STANDARD_REQUIRED OFF)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(gc src/game/main.cpp src/game/sdf.c src/game/sdf_dir.c)
+find_package(ZLIB REQUIRED)
+
+# Recompiled game binary
+add_executable(gc
+    src/game/main.cpp
+    src/game/winmain.c
+    src/game/gameloop.c
+    src/game/render.c
+    src/game/sdf.c
+    src/game/sdf_dir.c
+)
+# Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
+if(WIN32)
+    target_link_libraries(gc PRIVATE user32 gdi32)
+endif()
+
+# SDF archive extractor tool
+add_executable(gcsdf src/tools/sdf_extract.cpp src/game/sdf.c src/game/sdf_dir.c)
+target_link_libraries(gcsdf PRIVATE ZLIB::ZLIB)

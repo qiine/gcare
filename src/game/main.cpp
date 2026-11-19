@@ -1,10 +1,23 @@
-// Entry point placeholder for the recompiled Ground Control binary.
+// Entry point for the recompiled Ground Control binary.
 // Decompiled reference: ghidra-out/gc.c (8754 functions).
+//
+// On Windows: calls gc_winmain() (the cleaned FUN_00404210).
+// On Linux (headless): runs the SDF parser recorded-vector tests.
 #include <cstdio>
 #include <cstdint>
 #include <cstring>
 #include "sdf.h"
 #include "sdf_dir.h"
+#include "gc.h"
+
+#ifdef _WIN32
+extern "C" int gc_winmain(HINSTANCE hInstance, int cmdline_unused, const char *cmdline, int show_cmd);
+int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR cmdline, int show) {
+    return gc_winmain(hInst, 0, cmdline ? cmdline : "", show);
+}
+#else
+int run_sdf_tests();  /* defined below */
+#endif
 
 // First 16 bytes of the real data/Data0.sdf (recorded input for the test).
 static const uint8_t data0_head[16] = {
@@ -14,7 +27,13 @@ static const uint8_t data0_head[16] = {
 
 static int test_dir();
 
+#ifndef _WIN32
 int main(int argc, char** argv) {
+    (void)argc; (void)argv;
+    return run_sdf_tests();
+}
+
+int run_sdf_tests() {
     sdf_header_t hdr;
     if (!sdf_parse_header(data0_head, &hdr)) {
         std::printf("FAIL: bad magic\n");
@@ -63,3 +82,4 @@ static int test_dir() {
                 n >= 1 ? entries[0].name : "");
     return 1;
 }
+#endif /* !_WIN32 */
