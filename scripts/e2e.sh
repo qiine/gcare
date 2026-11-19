@@ -33,6 +33,7 @@ run scriptrt_dump       "$BUILD/scriptrt_dump" "$M1/M1.SCT"
 run mission_dump        "$BUILD/mission_dump" extracted/DARKCONS0.sdf M1
 run combat_test         "$BUILD/combat_test" "$MG/WEAPONS.TXT"
 run trigger_test        "$BUILD/trigger_test" "$M1/M1.SCT"
+run move_test           "$BUILD/move_test" extracted/DARKCONS0.sdf/ENTFILES/WC_AAVEHICLE.ENT
 bulk_trig() { tot=0; ok=0;
     while IFS= read -r f; do tot=$((tot+1)); "$BUILD/trigger_test" "$f" > /dev/null 2>&1 && ok=$((ok+1)); done <<EOF
 $(find extracted -name '*.SCT')

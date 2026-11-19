@@ -30,6 +30,7 @@ Last updated: 2026-11-19 (session: **e2e.sh ALL PASS** — 18 tool checks + bulk
 | `mission.c` | full mission loader: ENV/PRP/SCT/SQD/SLP/MAP/MIS via VFS (SetupWorld equivalent) | ✅ 15/15 campaign missions load all 7 types (M1 flags=0x7f) |
 | `combat.c` | projectile spawn/step from weapon defs (Entity::Fire FUN_004fabd0 model) | ✅ all 245 weapons fire sane projectiles |
 | `trigger.c` | CreateTrigger runtime: 12 trigger types, Timer/TeamEnterArea/Random eval + script firing | ✅ 84/84 .SCT trigger sets build+eval (M1: 8 triggers, 4 fire) |
+| `entity.c` | entity ctor + movement (accel/turn/maxspeed from ENT def) | ✅ move_test: WC_AAVEHICLE reaches target (0,0,0)->(99.9,0,0) |
 | `entdb.c` | entity def DB (.ENT -> typed gc_entdef_t) | ✅ 316/316 DARKCONS0 ENTFILES (104 squads, 212 buildings) |
 | `mot.c` | LightWave motion .MOT (LWMO text) | ✅ 1737/1738 (LASERPULSE.MOT is a headerless variant) |
 | `pg.c` | particle generator .PG (TEXTURE + BEGIN_PHASE blocks) | ✅ 1429/1430 (LASERPULSE.PG is a mislabeled .MOT) |
@@ -106,7 +107,7 @@ Recompiled dispatches by command name - 29 commands documented in map-format.md.
 1. ~~**Data parsers** (0x420000-0x43ffff)~~ — ✅ DONE: ENT/WEAPONS/EQUIPMENT/ATM/TEC/LOC/PRP/SCT/SQD all parse E2E.
 2. **Map/session load** (0x4e0000) — ✅ DONE: mission.c loads all 7 mission file types through the real VFS API; 15/15 campaign missions pass in e2e.sh.
 3. **Script engine** (0x500000) — ✅ parser + dispatcher + runtime done (script.c/scriptrt.c, 84/84 .SCT run via e2e.sh); remaining: real AddEntity/CreateTrigger handlers (need entity/trigger systems)
-4. **Entity/combat** (0x4a0000-0x4dffff) — ✅ entdb (316/316), entity.c ctor, combat.c (245/245), trigger.c (12 types, 84/84), scriptrt AddEntity->real entities (M1: 41 spawned). **← in progress**: movement AI, squad logic, orders (SetDirectOrder/SetBehaviour), full per-frame session update
+4. **Entity/combat** (0x4a0000-0x4dffff) — ✅ entdb (316/316), entity.c ctor+movement, combat.c (245/245), trigger.c (84/84), scriptrt AddEntity->real entities (M1: 41 spawned). **← in progress**: squad logic, orders (SetDirectOrder/SetBehaviour), full per-frame session update
 5. **Renderer** (0x520000-0x53ffff) — DirectDraw. .MOD binary model format partially decoded (header+name+verts). **← after entity**
 4. **Entity/combat** (0x4a0000-0x4dffff) — the actual RTS gameplay.
 3. **Script engine** (0x500000) — mission trigger logic (CreateTrigger TeamEnterArea/Random...).

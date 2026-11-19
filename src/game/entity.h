@@ -7,6 +7,8 @@
 extern "C" {
 #endif
 
+#include "entdb.h"  /* gc_entdef_t */
+
 /* CL_Entity — the core game object (units, buildings, projectiles).
  * Layout from FUN_004bb280 (ctor) / FUN_004bb4f0 (Create) in the decomp.
  * Vtable at PTR_FUN_00611fe4. Struct >= 0xd8 bytes. */
@@ -31,6 +33,14 @@ typedef struct gc_entity {
 gc_entity_t *entity_create(const char *ent_name, const char *weapon_name,
                            float x, float y, float z, int team);
 void entity_destroy(gc_entity_t *e);
+
+/* Movement (from ENT MoverType/Acceleration/MaxSpeed/TurnSpeed fields).
+ * Order the entity to move to (tx,tz); step with dt seconds. */
+void entity_order_move(gc_entity_t *e, float tx, float tz);
+void entity_step(gc_entity_t *e, const gc_entdef_t *def, float dt);
+/* current speed/heading accessors for tests */
+float entity_speed(const gc_entity_t *e);
+void entity_pos(const gc_entity_t *e, float *x, float *y, float *z);
 
 #ifdef __cplusplus
 }

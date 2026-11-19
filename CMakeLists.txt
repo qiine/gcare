@@ -30,7 +30,6 @@ add_executable(gc
     src/game/sct.c
     src/game/sqd.c
     src/game/env.c
-    src/game/sct.c
     src/game/script.c
     src/game/entdb.c
     src/game/mot.c
@@ -116,6 +115,10 @@ add_executable(trigger_test src/tools/trigger_test.cpp
     src/game/trigger.c src/game/scriptrt.c src/game/script.c src/game/sct.c
     src/game/entdb.c src/game/entity.c src/game/globals.c)
 target_link_libraries(trigger_test PRIVATE m)
+
+# Entity movement test
+add_executable(move_test src/tools/move_test.cpp src/game/entity.c src/game/entdb.c src/game/globals.c)
+target_link_libraries(move_test PRIVATE m)
 
 # Full mission loader test (all mission file types via VFS)
 add_executable(mission_dump src/tools/mission_dump.cpp
