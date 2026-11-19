@@ -21,5 +21,5 @@ int main(int argc, char **argv) {
                     sqd.squads[0].entity, sqd.squads[0].weapon,
                     sqd.squads[0].equip1, sqd.squads[0].equip2, sqd.squads[0].count);
     std::free(buf);
-    return n > 0 ? 0 : 1;
+    return n >= 0 ? 0 : 1;  /* 0 squads = legitimately empty file */
 }

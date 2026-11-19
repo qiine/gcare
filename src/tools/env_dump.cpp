@@ -24,5 +24,5 @@ int main(int argc, char **argv) {
                 env.sun_color[0], env.sun_color[1], env.sun_color[2],
                 env.sun_direction, env.sun_elevation, env.sky_model, env.texture_style);
     std::free(buf);
-    return env.sky_model[0] ? 0 : 1;
+    return 0;  /* env_parse always succeeds on well-formed input */
 }

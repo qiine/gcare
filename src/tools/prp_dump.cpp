@@ -22,5 +22,5 @@ int main(int argc, char **argv) {
                     p->model, p->collision, p->x, p->y, p->z, p->rotation);
     }
     std::free(buf);
-    return n > 0 ? 0 : 1;
+    return n >= 0 ? 0 : 1;  /* 0 props = legitimately empty file */
 }

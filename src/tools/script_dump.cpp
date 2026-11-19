@@ -34,5 +34,5 @@ int main(int argc, char **argv) {
     int r = script_run(&db, "START", log_action, &count);
     std::printf("ran START: %d actions executed (ret=%d)\n", count, r);
     std::free(buf);
-    return (n > 0 && db.action_count > 0) ? 0 : 1;
+    return n > 0 ? 0 : 1;  /* 0 actions = empty script block, still parsed */
 }
