@@ -20,6 +20,7 @@ Last updated: 2026-11-19 (session: data-parser sprint — 6 new parsers, all E2E
 | `tec.c` | tech tree .TEC parser | ✅ DEFAULT/MULTIPLAYER/DEFAULTX parse (12/6/12 levels) |
 | `loc.c` | localization .LOC parser (id TAB text, multi-line) | ✅ 18/18 shipped .LOC files |
 | `prp.c` | map props .PRP parser (PROP blocks) | ✅ 24/24 shipped .PRP files |
+| `sct.c` | mission script .SCT indented token-tree parser | ✅ 24/24 shipped .SCT files |
 | `winmain.c` | FUN_00404210 + entry | 🟡 structure clean, calls FUN_ stubs |
 | `gameloop.c` | FUN_004018a0 state machine | 🟡 |
 | `render.c` | FUN_00403f20 device/resolution | 🟡 |
@@ -28,7 +29,7 @@ Last updated: 2026-11-19 (session: data-parser sprint — 6 new parsers, all E2E
 | `vfs.c` | FUN_00410dc0/00412460/004128e0 archive mount | 🟡 |
 | `main.cpp` | entry: WinMain (Win) / SDF tests (Linux) | ✅ |
 
-**Tools** (E2E against shipped data): `ent_dump` (316 ENT), `weapon_dump` (245 weapons), `mgmt_dump` (EQUIPMENT.TXT/*.ATM), `tec_dump` (3 .TEC), `loc_dump` (18 .LOC), `prp_dump` (24 .PRP).
+**Tools** (E2E against shipped data): `ent_dump` (316 ENT), `weapon_dump` (245 weapons), `mgmt_dump` (EQUIPMENT.TXT/*.ATM), `tec_dump` (3 .TEC), `loc_dump` (18 .LOC), `prp_dump` (24 .PRP), `sct_dump` (24 .SCT).
 
 **Key parsing insight**: keys are read as whitespace *tokens* (FUN_005e8980), values as whole *lines* (FUN_004121e0) — multi-word values like "TACTICAL BOMBS" are single lines. `//` comments to EOL. BEGIN <TYPE> starts a section; within WEAPON blocks the key order is fixed.
 
@@ -82,8 +83,8 @@ Last updated: 2026-11-19 (session: data-parser sprint — 6 new parsers, all E2E
 
 ## 4. Suggested order of attack
 
-1. ~~**Data parsers** (0x420000-0x43ffff)~~ — ✅ DONE: ENT/WEAPONS/EQUIPMENT/ATM/TEC/LOC/PRP all parse E2E. Remaining: SOUNDS.TXT/TEXTURES.TXT tables, .SCT script files, .SQD squads.
-2. **Map/session load** (0x4e0000) — .MAP binary grid + .SLP/.MIS/.ENV loaders + .SCT script parser. Core gameplay data path. **← next**
+1. ~~**Data parsers** (0x420000-0x43ffff)~~ — ✅ DONE: ENT/WEAPONS/EQUIPMENT/ATM/TEC/LOC/PRP/SCT all parse E2E. Remaining: SOUNDS.TXT/TEXTURES.TXT tables, .SQD squads.
+2. **Map/session load** (0x4e0000) — 🟡 .SLP (512x512 slope grid) + .MAP (128x128 grid + names) layouts decoded; .SCT tree parser done. Remaining: wire loaders into C, .SQD parser, .MIS/.ENV loaders. **← in progress**
 3. **Script engine** (0x500000) — mission trigger logic (CreateTrigger TeamEnterArea/Random...).
 4. **Entity/combat** (0x4a0000-0x4dffff) — the actual RTS gameplay.
 5. **Renderer** (0x520000-0x53ffff) — DirectDraw, biggest visual payoff. Windows-only.
