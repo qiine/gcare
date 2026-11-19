@@ -1,0 +1,58 @@
+/* Script runtime: name-based dispatch of .SCT actions.
+ * Original dispatch was numeric (FUN_0051aeb0 table); we dispatch by name. */
+#include "scriptrt.h"
+#include <string.h>
+#include <strings.h>
+
+int scriptrt_run(gc_script_db_t *db, const char *name, gc_gamectx_t *ctx) {
+    if (ctx->depth > 8) return 0;   /* recursion guard */
+    int idx = script_find(db, name);
+    if (idx < 0) return 0;
+    gc_script_t *sc = &db->scripts[idx];
+    ctx->depth++;
+    for (int i = 0; i < sc->action_count; i++)
+        if (!scriptrt_exec(&db->actions[sc->first_action + i], db, ctx)) {
+            ctx->depth--;
+            return 0;
+        }
+    ctx->depth--;
+    return 1;
+}
+
+/* join multi-token args into one string (args are separate tokens for
+ * multi-word values like "MAIN SEIGE UNITS") */
+static void join_args(const gc_action_t *act, int from, char *dst, int n) {
+    dst[0] = 0;
+    for (int i = from; i < act->arg_count && n > 1; i++) {
+        int len = (int)strlen(dst);
+        if (len > 0 && len < n - 1) dst[len++] = ' ';
+        strncat(dst, act->args[i], n - len - 1);
+    }
+}
+
+int scriptrt_exec(const gc_action_t *act, gc_script_db_t *db, gc_gamectx_t *ctx) {
+    const char *c = act->command;
+    if (strcasecmp(c, "RunScript") == 0) {
+        char name[256]; join_args(act, 0, name, sizeof name);
+        ctx->scripts_run++;
+        scriptrt_run(db, name, ctx);   /* missing target script is non-fatal */
+        return 1;
+    }
+    if (strcasecmp(c, "SoundTrack") == 0) {
+        if (act->arg_count > 0) {
+            strncpy(ctx->last_soundtrack, act->args[0], sizeof(ctx->last_soundtrack) - 1);
+            ctx->last_soundtrack[sizeof(ctx->last_soundtrack) - 1] = 0;
+        }
+        return 1;
+    }
+    if (strcasecmp(c, "MessageBox") == 0) { ctx->message_shown++; return 1; }
+    if (strcasecmp(c, "SucceedMission") == 0) { ctx->mission_result = 1; return 1; }
+    if (strcasecmp(c, "FailMission") == 0)    { ctx->mission_result = 2; return 1; }
+    if (strcasecmp(c, "EndMission") == 0)     { ctx->mission_result = 3; return 1; }
+    if (strcasecmp(c, "AddEntity") == 0)      { ctx->entities_added++; return 1; }
+    if (strcasecmp(c, "CreateTrigger") == 0)  { ctx->triggers_created++; return 1; }
+    if (strcasecmp(c, "AddDropzone") == 0)    { ctx->dropzones_added++; return 1; }
+    if (strcasecmp(c, "TutorialThing") == 0)  { ctx->tutorial_things++; return 1; }
+    /* remaining commands: accepted, no-op for now */
+    return 1;
+}

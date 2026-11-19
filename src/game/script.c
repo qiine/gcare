@@ -56,8 +56,17 @@ int script_db_parse(const char *data, size_t size, gc_script_db_t *db) {
 }
 
 int script_find(const gc_script_db_t *db, const char *name) {
+    /* exact match first */
     for (int i = 0; i < db->script_count; i++)
         if (strcasecmp(db->scripts[i].name, name) == 0) return i;
+    /* multi-word names are split into separate tokens by the tree parser, so
+     * the stored name is just the first word; match on that prefix */
+    for (int i = 0; i < db->script_count; i++) {
+        size_t nl = strlen(db->scripts[i].name);
+        if (nl > 0 && strncasecmp(db->scripts[i].name, name, nl) == 0 &&
+            (name[nl] == '\0' || name[nl] == ' '))
+            return i;
+    }
     return -1;
 }
 

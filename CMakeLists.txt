@@ -40,6 +40,7 @@ add_executable(gc
     src/game/util.c
     src/game/entity.c
     src/game/textman.c
+    src/game/scriptrt.c
 )
 # Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
 if(WIN32)
@@ -95,6 +96,9 @@ add_executable(pg_dump src/tools/pg_dump.cpp src/game/pg.c)
 
 # Movie script (.CUT) dumper (reuses sct tree parser)
 add_executable(cut_dump src/tools/cut_dump.cpp src/game/sct.c)
+
+# Script runtime dumper (executes START script)
+add_executable(scriptrt_dump src/tools/scriptrt_dump.cpp src/game/scriptrt.c src/game/script.c src/game/sct.c)
 
 # VFS -> entdb integration test (loads ENTFILES through the real VFS API)
 add_executable(vfs_entdb_test src/tools/vfs_entdb_test.cpp
