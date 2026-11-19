@@ -1,9 +1,8 @@
 /* AUTO-GENERATED stubs for decompiled FUN_ functions without a real impl yet.
- * Functions listed in REAL_IMPL in alloc.c (etc.) are excluded.
+ * Real impls: alloc.c (FUN_005e89be, FUN_005e89e7), util.c (FUN_00548c10,
+ * FUN_005407a3, FUN_00540798, FUN_0053ea11, FUN_0053f29e, FUN_005e7e4a).
  * Generated from ghidra-out/gc.c. */
 #include <stddef.h>
-
-/* real impls live in: alloc.c (FUN_005e89be, FUN_005e89e7) */
 
 long FUN_00401080() { return 0; }
 long FUN_00401140() { return 0; }
@@ -4010,7 +4009,6 @@ long FUN_0053e922() { return 0; }
 long FUN_0053e976() { return 0; }
 long FUN_0053e9c2() { return 0; }
 long FUN_0053e9d9() { return 0; }
-long FUN_0053ea11() { return 0; }
 long FUN_0053ea68() { return 0; }
 long FUN_0053ea9c() { return 0; }
 long FUN_0053eaa3() { return 0; }
@@ -4028,7 +4026,6 @@ long FUN_0053eeeb() { return 0; }
 long FUN_0053ef2c() { return 0; }
 long FUN_0053efe0() { return 0; }
 long FUN_0053f060() { return 0; }
-long FUN_0053f29e() { return 0; }
 long FUN_0053f2f0() { return 0; }
 long FUN_0053f376() { return 0; }
 long FUN_0053f41a() { return 0; }
@@ -4071,8 +4068,6 @@ long FUN_00540509() { return 0; }
 long FUN_00540512() { return 0; }
 long FUN_005406e5() { return 0; }
 long FUN_0054070d() { return 0; }
-long FUN_00540798() { return 0; }
-long FUN_005407a3() { return 0; }
 long FUN_00540938() { return 0; }
 long FUN_00540a14() { return 0; }
 long FUN_00540a8a() { return 0; }
@@ -4252,7 +4247,6 @@ long FUN_00548728() { return 0; }
 long FUN_00548789() { return 0; }
 long FUN_00548a37() { return 0; }
 long FUN_00548b67() { return 0; }
-long FUN_00548c10() { return 0; }
 long FUN_00548ce0() { return 0; }
 long FUN_00548da2() { return 0; }
 long FUN_00548e3c() { return 0; }
@@ -8329,7 +8323,6 @@ long FUN_005e7aa2() { return 0; }
 long FUN_005e7ac4() { return 0; }
 long FUN_005e7ad2() { return 0; }
 long FUN_005e7afd() { return 0; }
-long FUN_005e7e4a() { return 0; }
 long FUN_005e7e5d() { return 0; }
 long FUN_005e7ea9() { return 0; }
 long FUN_005e7f67() { return 0; }
