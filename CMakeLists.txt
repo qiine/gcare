@@ -83,5 +83,8 @@ add_executable(mot_dump src/tools/mot_dump.cpp src/game/mot.c)
 # Particle generator (.PG) dumper
 add_executable(pg_dump src/tools/pg_dump.cpp src/game/pg.c)
 
+# Movie script (.CUT) dumper (reuses sct tree parser)
+add_executable(cut_dump src/tools/cut_dump.cpp src/game/sct.c)
+
 # Decompile script now force-creates functions at callback label addresses
 # (WndProc 0x403280, dialog 0x402970, ...) so they appear in ghidra-out.

@@ -28,6 +28,7 @@ Last updated: 2026-11-19 (session: 9 parsers + script engine + entity DB, all E2
 | `entdb.c` | entity def DB (.ENT -> typed gc_entdef_t) | ✅ 316/316 DARKCONS0 ENTFILES (104 squads, 212 buildings) |
 | `mot.c` | LightWave motion .MOT (LWMO text) | ✅ 1737/1738 (LASERPULSE.MOT is a headerless variant) |
 | `pg.c` | particle generator .PG (TEXTURE + BEGIN_PHASE blocks) | ✅ 1429/1430 (LASERPULSE.PG is a mislabeled .MOT) |
+| `sct.c` reuse | movie scripts .CUT | ✅ 91/91 via cut_dump |
 
 Script engine (0x500000) original: FUN_00515430 = script-block parser (to
 ENDSCRIPT, FUN_00519100 per command via numeric ID table at 0x685984,
@@ -87,7 +88,8 @@ Recompiled dispatches by command name - 29 commands documented in map-format.md.
 | .TEC | 4 | tech tree ([TECHLEVEL N CATEGORY] lists) | ✅ tec.c (all shipped .TEC files) |
 | .LOC | 117 | localization (id TAB text, multi-line) | ✅ loc.c (18/18 in DARKCONS0) |
 | .PRP | 108 | map props (PROP blocks: model/collision/pos/rot) | ✅ prp.c (24/24 sampled) |
-| .TXT/.SQD/.LOC/.PRP/.ENV/.OBD/.OBN/.ATM/.DSC/.SES/.CUT/.MS2 | ~2500 | token text configs | 🟡 textcfg ready |
+| .TXT/.SQD/.LOC/.PRP/.ENV/.OBD/.OBN/.ATM/.DSC/.SES/.MS2 | ~2500 | token text configs | ✅ all parsed (see tools) |
+| .CUT | 91 | movie script [FRAME N] blocks | ✅ cut_dump 91/91 (sct tree parser) |
 | .MAP | 79 | GenEd binary, 1024x1024x16B grid | ⬜ format noted |
 | .SLP/.MIS/.SE2/.TEM/.MBX/.SCT/.OBN | ~600 | mission binary/text mix | ⬜ |
 | .LWO | few | LightWave 3D "FORM...LWOB" | ✅ standard |
