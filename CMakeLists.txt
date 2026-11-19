@@ -41,6 +41,7 @@ add_executable(gc
     src/game/entity.c
     src/game/textman.c
     src/game/scriptrt.c
+    src/game/mission.c
 )
 # Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
 if(WIN32)
@@ -99,6 +100,12 @@ add_executable(cut_dump src/tools/cut_dump.cpp src/game/sct.c)
 
 # Script runtime dumper (executes START script)
 add_executable(scriptrt_dump src/tools/scriptrt_dump.cpp src/game/scriptrt.c src/game/script.c src/game/sct.c)
+
+# Full mission loader test (all mission file types via VFS)
+add_executable(mission_dump src/tools/mission_dump.cpp
+    src/game/mission.c src/game/env.c src/game/prp.c src/game/sqd.c
+    src/game/script.c src/game/sct.c src/game/vfs.c src/game/alloc.c
+    src/game/util.c src/game/sdf.c src/game/sdf_dir.c src/game/funstubs.c)
 
 # VFS -> entdb integration test (loads ENTFILES through the real VFS API)
 add_executable(vfs_entdb_test src/tools/vfs_entdb_test.cpp

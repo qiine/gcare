@@ -30,6 +30,7 @@ run loc_dump            "$BUILD/loc_dump" "$LC/DIALOGS.LOC"
 run prp_dump            "$BUILD/prp_dump" "$M1/M1.PRP"
 run sct_dump            "$BUILD/sct_dump" "$M1/M1.SCT"
 run scriptrt_dump       "$BUILD/scriptrt_dump" "$M1/M1.SCT"
+run mission_dump        "$BUILD/mission_dump" extracted/DARKCONS0.sdf M1
 run script_dump         "$BUILD/script_dump" "$M1/M1.SCT"
 run sqd_dump            "$BUILD/sqd_dump" "$M1/M1.SQD"
 run env_dump            "$BUILD/env_dump" "$M1/M1.ENV"
@@ -55,6 +56,10 @@ bulk PRP "$BUILD/prp_dump"
 bulk SCT "$BUILD/scriptrt_dump"
 bulk SQD "$BUILD/sqd_dump"
 bulk ENV "$BUILD/env_dump"
+# every campaign mission loads fully (all 7 file types)
+mtot=0; mok=0
+for d in extracted/DARKCONS0.sdf/MISSIONS/M*/; do n=$(basename "$d"); mtot=$((mtot+1)); "$BUILD/mission_dump" extracted/DARKCONS0.sdf "$n" > /dev/null 2>&1 && mok=$((mok+1)); done
+echo "bulk missions: $mok/$mtot"; [ "$mok" = "$mtot" ] || fail=1
 
 if [ "$fail" = 0 ]; then echo "ALL E2E PASS"; else echo "SOME E2E FAILED"; fi
 exit $fail
