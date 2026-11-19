@@ -38,6 +38,7 @@ add_executable(gc
     src/game/funstubs.c
     src/game/alloc.c
     src/game/util.c
+    src/game/globals.c
     src/game/entity.c
     src/game/textman.c
     src/game/scriptrt.c
@@ -100,8 +101,11 @@ add_executable(pg_dump src/tools/pg_dump.cpp src/game/pg.c)
 # Movie script (.CUT) dumper (reuses sct tree parser)
 add_executable(cut_dump src/tools/cut_dump.cpp src/game/sct.c)
 
-# Script runtime dumper (executes START script)
-add_executable(scriptrt_dump src/tools/scriptrt_dump.cpp src/game/scriptrt.c src/game/script.c src/game/sct.c)
+# Script runtime dumper (executes START script, spawns real entities)
+add_executable(scriptrt_dump src/tools/scriptrt_dump.cpp
+    src/game/scriptrt.c src/game/script.c src/game/sct.c src/game/entdb.c
+    src/game/entity.c src/game/globals.c src/game/vfs.c src/game/alloc.c
+    src/game/util.c src/game/sdf.c src/game/sdf_dir.c src/game/funstubs.c)
 
 # Combat test: fire all weapons, step projectiles
 add_executable(combat_test src/tools/combat_test.cpp src/game/combat.c src/game/weapon.c)
@@ -109,19 +113,21 @@ target_link_libraries(combat_test PRIVATE m)
 
 # Trigger runtime test
 add_executable(trigger_test src/tools/trigger_test.cpp
-    src/game/trigger.c src/game/scriptrt.c src/game/script.c src/game/sct.c)
+    src/game/trigger.c src/game/scriptrt.c src/game/script.c src/game/sct.c
+    src/game/entdb.c src/game/entity.c src/game/globals.c)
 target_link_libraries(trigger_test PRIVATE m)
 
 # Full mission loader test (all mission file types via VFS)
 add_executable(mission_dump src/tools/mission_dump.cpp
     src/game/mission.c src/game/env.c src/game/prp.c src/game/sqd.c
     src/game/script.c src/game/sct.c src/game/vfs.c src/game/alloc.c
-    src/game/util.c src/game/sdf.c src/game/sdf_dir.c src/game/funstubs.c)
+    src/game/util.c src/game/globals.c src/game/sdf.c src/game/sdf_dir.c
+    src/game/funstubs.c)
 
 # VFS -> entdb integration test (loads ENTFILES through the real VFS API)
 add_executable(vfs_entdb_test src/tools/vfs_entdb_test.cpp
     src/game/entdb.c src/game/vfs.c src/game/alloc.c src/game/util.c
-    src/game/sdf.c src/game/sdf_dir.c src/game/funstubs.c)
+    src/game/globals.c src/game/sdf.c src/game/sdf_dir.c src/game/funstubs.c)
 # gc.h is C-safe: wrap declarations in extern "C" for C++ TUs
 
 # Decompile script now force-creates functions at callback label addresses

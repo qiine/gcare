@@ -21,10 +21,16 @@ typedef struct {
     int  dropzones_added;
     int  tutorial_things;
     int  depth;               /* recursion guard for RunScript */
+    /* real spawned entities (headless): */
+    void *ents[512];
+    int   ent_count;
 } gc_gamectx_t;
 
 /* Default dispatch table: maps command name -> handler. */
 int scriptrt_exec(const gc_action_t *act, gc_script_db_t *db, gc_gamectx_t *ctx);
+
+/* Set the entity DB used by the AddEntity handler (NULL = count only). */
+void scriptrt_set_entdb(const void *entdb);
 
 /* Run a named script. */
 int scriptrt_run(gc_script_db_t *db, const char *name, gc_gamectx_t *ctx);

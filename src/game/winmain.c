@@ -8,20 +8,7 @@
 #include <string.h>
 #include <stdio.h>
 
-/* ---- Globals (defined here, declared in gc.h) ---- */
-static gc_config_t g_config_storage;
-gc_config_t *g_config = &g_config_storage;   /* was &DAT_006998e0 */
-void **g_renderer = NULL;                     /* DAT_006a8090 */
-HINSTANCE g_hinstance = NULL;                 /* DAT_0069b35c */
-int g_patch_mode = 0;                         /* DAT_0069b360 */
-char *g_error_str = NULL;                     /* DAT_006997e0 */
-uint8_t g_state_350 = 0;                      /* DAT_0069b350 */
-uint8_t g_flag_348 = 0;                       /* DAT_0069b348 */
-uint8_t g_flag_b6ac = 0;                      /* DAT_0069b6ac */
-uint8_t g_flag_bfe0 = 0;                      /* DAT_0069bfe0 */
-uint8_t g_flag_997b0 = 0;                     /* DAT_006997b0 */
-void *g_app = NULL;                           /* DAT_006997cc */
-void *g_patch_ptr = NULL;                     /* DAT_0069b358 */
+/* ---- Globals now live in globals.c ---- */
 
 /* ---- Externs: functions from other TUs (still FUN_ in decomp for now) ---- */
 /* These are called from WinMain; declared here until their TUs are cleaned. */
@@ -84,7 +71,7 @@ int gc_winmain(HINSTANCE hInstance, int cmdline_unused, const char *cmdline, int
     strcpy(error_buf, "UNKNOWN");       /* s_UNKNOWN____006655f4 */
     g_error_str = error_buf;
 
-    g_config = &g_config_storage;
+    /* g_config already points at its storage in globals.c */
 
     /* Check DirectX 7 */
     if (FUN_004201d0() != 0) {

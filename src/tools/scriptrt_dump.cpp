@@ -3,8 +3,37 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <dirent.h>
 #include "../game/script.h"
 #include "../game/scriptrt.h"
+#include "../game/entdb.h"
+#include "../game/gc.h"
+
+extern "C" { int FUN_00411830(const char *, unsigned int); void FUN_00411e20(void); }
+
+/* load the whole ENTFILES dir through the VFS into an entdb */
+static int load_entdb(const char *root, gc_entdb_t *db) {
+    gc_vfs_set_root(root);
+    char dirpath[1024];
+    snprintf(dirpath, sizeof dirpath, "%s/ENTFILES", root);
+    DIR *d = opendir(dirpath);
+    if (!d) return 0;
+    struct dirent *e;
+    while ((e = readdir(d)) && db->count < GC_ENTDB_MAX) {
+        const char *dot = strrchr(e->d_name, '.');
+        if (!dot || strcasecmp(dot, ".ENT") != 0) continue;
+        char p[512];
+        snprintf(p, sizeof p, "ENTFILES/%s", e->d_name);
+        if (!FUN_00411830(p, 2)) continue;
+        const uint32_t *sz = nullptr;
+        const uint8_t *data = gc_vfs_current(&sz);
+        if (data && sz && entdb_parse_file((const char *)data, *sz, e->d_name, &db->defs[db->count]))
+            db->count++;
+        FUN_00411e20();
+    }
+    closedir(d);
+    return db->count;
+}
 
 int main(int argc, char **argv) {
     const char *path = argc > 1 ? argv[1]
@@ -20,12 +49,17 @@ int main(int argc, char **argv) {
     int n = script_db_parse(buf, size, &db);
     if (n <= 0) { std::fprintf(stderr, "parse failed\n"); return 1; }
 
+    static gc_entdb_t entdb;
+    int nent = load_entdb("extracted/DARKCONS0.sdf", &entdb);
+    scriptrt_set_entdb(&entdb);
+    std::printf("entdb: %d defs loaded\n", nent);
+
     gc_gamectx_t ctx;
     memset(&ctx, 0, sizeof ctx);
     int r = scriptrt_run(&db, "START", &ctx);
     std::printf("%s: %d scripts; START run ret=%d\n", path, n, r);
-    std::printf("  scripts_run=%d entities=%d triggers=%d dropzones=%d msgs=%d tutorial=%d soundtrack=%s result=%d\n",
-                ctx.scripts_run, ctx.entities_added, ctx.triggers_created,
+    std::printf("  scripts_run=%d entities=%d (spawned=%d) triggers=%d dropzones=%d msgs=%d tutorial=%d soundtrack=%s result=%d\n",
+                ctx.scripts_run, ctx.entities_added, ctx.ent_count, ctx.triggers_created,
                 ctx.dropzones_added, ctx.message_shown, ctx.tutorial_things,
                 ctx.last_soundtrack, ctx.mission_result);
     std::free(buf);

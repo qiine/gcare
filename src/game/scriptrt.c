@@ -1,8 +1,15 @@
 /* Script runtime: name-based dispatch of .SCT actions.
  * Original dispatch was numeric (FUN_0051aeb0 table); we dispatch by name. */
 #include "scriptrt.h"
+#include "entdb.h"
+#include "entity.h"
 #include <string.h>
 #include <strings.h>
+#include <stdlib.h>
+
+static const gc_entdb_t *g_entdb = NULL;
+
+void scriptrt_set_entdb(const void *entdb) { g_entdb = (const gc_entdb_t *)entdb; }
 
 int scriptrt_run(gc_script_db_t *db, const char *name, gc_gamectx_t *ctx) {
     if (ctx->depth > 8) return 0;   /* recursion guard */
@@ -49,7 +56,23 @@ int scriptrt_exec(const gc_action_t *act, gc_script_db_t *db, gc_gamectx_t *ctx)
     if (strcasecmp(c, "SucceedMission") == 0) { ctx->mission_result = 1; return 1; }
     if (strcasecmp(c, "FailMission") == 0)    { ctx->mission_result = 2; return 1; }
     if (strcasecmp(c, "EndMission") == 0)     { ctx->mission_result = 3; return 1; }
-    if (strcasecmp(c, "AddEntity") == 0)      { ctx->entities_added++; return 1; }
+    if (strcasecmp(c, "AddEntity") == 0) {
+        /* args: SQUAD, num_units, ENTITY, name, ent_id, team, weapon, x, y, z, rot */
+        ctx->entities_added++;
+        if (g_entdb && act->arg_count >= 10 && ctx->ent_count < 512) {
+            const char *ent_id = act->args[4];
+            int team = atoi(act->args[5]);
+            float x = strtof(act->args[7], NULL);
+            float y = strtof(act->args[8], NULL);
+            float z = strtof(act->args[9], NULL);
+            const gc_entdef_t *def = entdb_find(g_entdb, ent_id);
+            (void)def;
+            gc_entity_t *e = entity_create(ent_id, act->arg_count > 6 ? act->args[6] : NULL,
+                                           x, y, z, team);
+            if (e) ctx->ents[ctx->ent_count++] = e;
+        }
+        return 1;
+    }
     if (strcasecmp(c, "CreateTrigger") == 0)  { ctx->triggers_created++; return 1; }
     if (strcasecmp(c, "AddDropzone") == 0)    { ctx->dropzones_added++; return 1; }
     if (strcasecmp(c, "TutorialThing") == 0)  { ctx->tutorial_things++; return 1; }
