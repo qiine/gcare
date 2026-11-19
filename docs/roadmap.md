@@ -24,8 +24,12 @@ Last updated: 2026-11-19 (session: data-parser sprint — 6 new parsers, all E2E
 | `sqd.c` | squad .SQD parser ([FORCE] + SQUAD records) | ✅ 76/76 non-empty (M8/M14 are empty zlib streams) |
 | `env.c` | mission environment .ENV (fixed value schema) | ✅ 24/24 shipped .ENV files |
 
-Script engine (0x500000) identified: FUN_00515430 = script-block parser (reads to
-ENDSCRIPT, FUN_00519100 per command), FUN_005153d0 = executor (FUN_0051a110 per cmd).
+| `script.c` | script engine: SCRIPT blocks -> action lists, name-based dispatch | ✅ 24/24 .SCT (M1: 55 scripts, START=17 actions) |
+
+Script engine (0x500000) original: FUN_00515430 = script-block parser (to
+ENDSCRIPT, FUN_00519100 per command via numeric ID table at 0x685984,
+FUN_0051aeb0 maps names), FUN_005153d0 = executor (FUN_0051a110 per cmd).
+Recompiled dispatches by command name - 29 commands documented in map-format.md.
 | `winmain.c` | FUN_00404210 + entry | 🟡 structure clean, calls FUN_ stubs |
 | `gameloop.c` | FUN_004018a0 state machine | 🟡 |
 | `render.c` | FUN_00403f20 device/resolution | 🟡 |
@@ -90,7 +94,8 @@ ENDSCRIPT, FUN_00519100 per command), FUN_005153d0 = executor (FUN_0051a110 per 
 
 1. ~~**Data parsers** (0x420000-0x43ffff)~~ — ✅ DONE: ENT/WEAPONS/EQUIPMENT/ATM/TEC/LOC/PRP/SCT/SQD all parse E2E.
 2. **Map/session load** (0x4e0000) — ✅ all mission file formats parsed/decoded E2E (.SLP/.MAP binary, .SCT/.SQD/.PRP/.ENV/.MIS text). Remaining: wire into C loaders.
-3. **Script engine** (0x500000) — 🟡 entry points identified (FUN_00515430/FUN_005153d0/FUN_00519100). **← next**: clean command dispatch TU by TU
+3. **Script engine** (0x500000) — ✅ parser+dispatch done (script.c, 24/24 .SCT); remaining: per-command handlers (AddEntity/CreateTrigger/...), trigger runtime
+4. **Entity/combat** (0x4a0000-0x4dffff) — 🟡 CL_Entity::Create = FUN_004bb4f0 (struct offsets 0x04 ent, 0x08 weapon, 0x18 rand, 0x44+ pos, 0x78+ pos copy). **← next**
 4. **Entity/combat** (0x4a0000-0x4dffff) — the actual RTS gameplay.
 3. **Script engine** (0x500000) — mission trigger logic (CreateTrigger TeamEnterArea/Random...).
 4. **Entity/combat** (0x4a0000-0x4dffff) — the actual RTS gameplay.
