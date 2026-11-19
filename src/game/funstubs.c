@@ -1,6 +1,4 @@
-/* AUTO-GENERATED stubs for decompiled FUN_ functions without a real impl yet.
- * Real impls: alloc.c, util.c, vfs.c (FUN_00411830/00411e20/00412050/004121e0/004120a0).
- * Generated from ghidra-out/gc.c. */
+/* AUTO-GENERATED stubs. Real impls: alloc.c, util.c, vfs.c, textman.c (FUN_00420110). */
 #include <stddef.h>
 
 long FUN_00401080() { return 0; }
@@ -396,7 +394,6 @@ long FUN_0041fd30() { return 0; }
 long FUN_0041fd60() { return 0; }
 long FUN_0041fd90() { return 0; }
 long FUN_0041fdd0() { return 0; }
-long FUN_00420110() { return 0; }
 long FUN_00420120() { return 0; }
 long FUN_00420150() { return 0; }
 long FUN_00420170() { return 0; }
