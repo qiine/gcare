@@ -31,6 +31,7 @@ add_executable(gc
     src/game/env.c
     src/game/sct.c
     src/game/script.c
+    src/game/entdb.c
 )
 # Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
 if(WIN32)
@@ -70,6 +71,9 @@ add_executable(env_dump src/tools/env_dump.cpp src/game/env.c)
 
 # Script engine (.SCT) dumper
 add_executable(script_dump src/tools/script_dump.cpp src/game/script.c src/game/sct.c)
+
+# Entity definition DB (.ENT) dumper
+add_executable(entdb_dump src/tools/entdb_dump.cpp src/game/entdb.c)
 
 # Decompile script now force-creates functions at callback label addresses
 # (WndProc 0x403280, dialog 0x402970, ...) so they appear in ghidra-out.
