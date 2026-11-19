@@ -1,0 +1,8 @@
+/target
+/.cargo-home
+/.ghidra-config
+/ghidra-proj
+/ghidra-*.log
+/out
+/extracted
+/ghidra-out
