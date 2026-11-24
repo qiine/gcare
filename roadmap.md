@@ -98,6 +98,7 @@ Recompiled dispatches by command name - 29 commands documented in map-format.md.
 | .ATM / EQUIPMENT.TXT | ~120 | attribute modifiers / equipment records | ✅ mgmt_dump (flat key-line records) |
 | .TEC | 4 | tech tree ([TECHLEVEL N CATEGORY] lists) | ✅ tec.c (all shipped .TEC files) |
 | .LOC | 117 | localization (id TAB text, multi-line) | ✅ loc.c (18/18 in DARKCONS0) |
+| .OBN/.OBD | 158 | mission text: //BEGIN TEXT <id> ... //END TEXT <id> | ✅ obn.c (all shipped; some legitimately empty) |
 | .PRP | 108 | map props (PROP blocks: model/collision/pos/rot) | ✅ prp.c (24/24 sampled) |
 | .TXT/.SQD/.LOC/.PRP/.ENV/.OBD/.OBN/.ATM/.DSC/.SES/.MS2 | ~2500 | token text configs | ✅ all parsed (see tools) |
 | .CUT | 91 | movie script [FRAME N] blocks | ✅ cut_dump 91/91 (sct tree parser) |

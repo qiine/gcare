@@ -46,6 +46,7 @@ add_executable(gc
     src/game/trigger.c
     src/game/session.c
     src/game/mod.c
+    src/game/obn.c
 )
 # Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
 if(WIN32)
@@ -107,6 +108,9 @@ add_executable(mpd_dump src/tools/mpd_dump.cpp)
 
 # MOD model header dumper
 add_executable(mod_dump src/tools/mod_dump.cpp src/game/mod.c)
+
+# Mission text (.OBN/.OBD) dumper
+add_executable(obn_dump src/tools/obn_dump.cpp src/game/obn.c src/game/loc.c)
 
 # Script runtime dumper (executes START script, spawns real entities)
 add_executable(scriptrt_dump src/tools/scriptrt_dump.cpp
