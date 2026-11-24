@@ -86,7 +86,7 @@ Recompiled dispatches by command name - 29 commands documented in map-format.md.
 | Format | Count | Magic / notes | Parser status |
 |---|---|---|---|
 | .TGA | 6858 | standard TGA (heightmap/lightmap/minimap) | ⬜ trivial |
-| .SWD | 3682 | 8-bit palette-index pixels, dims from sibling .TGA; decoded via .PAL (256x4 BGRA) + RGB565 (FUN_00521420, quant table FUN_0051df70) | 🟡 path mapped, delta decode in FUN_00521420 |
+| .SWD | 3682 | custom compressed palette texture: read into 4B/px buffer, neighbor-average delta pass + quant (FUN_0051df70) + palette map (FUN_0051dd80) + mipmaps, palette from .PAL (256x4 BGRA), dims from sibling .TGA. Exact decode needs binary verify | 🟡 pipeline mapped (FUN_00521420), pixel decode pending |
 | .PAL | 3666 | 256x4 BGRA palette (0x400 bytes) | ✅ trivial |
 | .WAV | 3406 | RIFF WAVE | ✅ standard |
 | .MOD | 2305 | binary model: 23B header (12B + u16 + u16 + u32 + 3B) + model name cstr + file-base cstr, then recursive body (FUN_004305a0: 7 flags, 4 u32, 3 cstr, 4 vec3, counted anims/children/items) | ✅ mod_dump header 2305/2305 |
@@ -122,7 +122,7 @@ Recompiled dispatches by command name - 29 commands documented in map-format.md.
 3. **Script engine** (0x500000) — mission trigger logic (CreateTrigger TeamEnterArea/Random...).
 4. **Entity/combat** (0x4a0000-0x4dffff) — the actual RTS gameplay.
 5. **Renderer** (0x520000-0x53ffff) — DirectDraw, biggest visual payoff. Windows-only.
-6. **UI/menus** (0x440000-0x47ffff) — dialogs, lobby (MFC-based; replace with own UI or keep MFC on Windows).
+6. **UI/menus** (0x440000-0x47ffff) — ✅ DIALOGS/*.TXT widget layouts parsed (dialog.c, 347/347 files; PICTURE/BUTTON/TEXT/LIST/...); remaining: widget runtime + MFC replacement on Windows.
 7. **Audio** — dsound wrappers + .WAV/.MPD playback.
 8. **Netcode** — replace Titan/WON (0x580000-0x5bffff) with own impl or stub for single-player. Single-player path already works headless.
 9. **Replace third-party**: ImageMagick -> stb_image, ad API -> drop, HTTP -> own/skip.
