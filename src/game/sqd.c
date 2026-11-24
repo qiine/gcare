@@ -9,7 +9,7 @@ int sqd_parse(const char *data, size_t size, gc_sqd_t *out) {
     memset(out, 0, sizeof *out);
     const char *p = data, *end = data + size;
     char line[256];
-    gc_squad_t *cur = NULL;
+    gc_sqd_rec_t *cur = NULL;
     int field = 0;
 
     while (p < end) {

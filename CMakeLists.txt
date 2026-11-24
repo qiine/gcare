@@ -50,6 +50,8 @@ add_executable(gc
     src/game/settings.c
     src/game/campaign.c
     src/game/dialog.c
+    src/game/squad.c
+    src/game/entcfg.c
 )
 # Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
 if(WIN32)
@@ -123,6 +125,13 @@ add_executable(campaign_dump src/tools/campaign_dump.cpp src/game/campaign.c)
 
 # UI dialog (DIALOGS/*.TXT) dumper
 add_executable(dialog_dump src/tools/dialog_dump.cpp src/game/dialog.c)
+
+# Squad runtime test
+add_executable(squad_test src/tools/squad_test.cpp
+    src/game/squad.c src/game/sqd.c src/game/entdb.c src/game/entcfg.c
+    src/game/entity.c src/game/vfs.c src/game/alloc.c src/game/util.c
+    src/game/globals.c src/game/sdf.c src/game/sdf_dir.c src/game/funstubs.c)
+target_link_libraries(squad_test PRIVATE m)
 
 # Script runtime dumper (executes START script, spawns real entities)
 add_executable(scriptrt_dump src/tools/scriptrt_dump.cpp

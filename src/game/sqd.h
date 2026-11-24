@@ -22,11 +22,11 @@ typedef struct {
     char equip1[128];
     char equip2[128];
     int  count;
-} gc_squad_t;
+} gc_sqd_rec_t;
 
 typedef struct {
     char force[32];                 /* from [FORCE] header */
-    gc_squad_t squads[GC_SQD_MAX_SQUADS];
+    gc_sqd_rec_t squads[GC_SQD_MAX_SQUADS];
     int count;
 } gc_sqd_t;
 
