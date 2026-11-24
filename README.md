@@ -1,34 +1,33 @@
-# gcare
 
-**G**round **C**ontrol **A**nthology **R**everse **E**ngineered.
-
-Static reverse engineering of a 2000-era real-time tactics game: a clean,
-compilable C/C++ recompilation of the original `gc.exe`, in the spirit of
-decomp projects like zeldaret/tp. All analysis is static (Ghidra headless);
-the original binary is never executed here.
+Static reverse engineering of a classic 2000-era RTS: a clean, compilable
+C/C++ recompilation of the original `gc.exe`, in the spirit of decomp projects
+like zeldaret/tp. All analysis is static (Ghidra headless); the original binary
+is never executed here.
 
 This repository contains **no game assets and no original binary code**. You
-need an existing legally obtained copy of the game to extract data from and
-to compare against (look in your Steam library install directory).
-
-> Note: the project name and prose avoid the game's trademarks, but functional
-> string literals (window class, UI text, asset filenames) are kept verbatim
-> because they are part of the original binary's behavior.
-
-## Publishing
-
-The repo is intended to be safe to publish: it contains **no game assets, no
-original binary, and no verbatim third-party SDK documents** (the local SDK
-copy is gitignored). What remains is our own clean-room-style C/C++ code plus
-format documentation. Renaming the repo to `gcare` on GitHub is recommended.
+need an existing legally obtained copy of the game to extract data from and to
+compare against.
 
 Targets: **Linux** and **Windows 10/11** (32-bit, via mingw-w64 cross-compile).
 Languages: **C/C++** for all code; **Java** only for the Ghidra headless
 decompile scripts.
 
+## Publishing
+
+Safe to publish as-is: no game assets, no original binary, no third-party SDK
+files or verbatim docs (any local SDK copy is gitignored). Prose avoids the
+game's trademarks; functional string literals from the original binary (window
+class, UI text, asset filenames) are kept verbatim because they are part of its
+behavior. MIT licensed (see LICENSE.md). Rename the repo to `gcare` on GitHub.
+
+Format facts distilled from the official SDK (our own summary, no upstream
+files tracked): mod archives are `<name>0.sdf` (data) + `<name>1.sdf` (streaming
+audio/video) loaded from `mods/`; mission heightmaps are plain TGAs named
+`Mission<N>HeightMap.tga`.
+
 ---
 
-## Quick start (Nix)
+## Quick start
 
 Everything is pinned in a Nix flake, so the toolchain is reproducible:
 
@@ -101,25 +100,3 @@ from the real `Data0.sdf`.
 | Ghidra headless decompile pipeline | done (`scripts/DecompileAll.java`) |
 | Game recompilation (`gc`) | in progress: core loop + VFS + dxinit + gamedata + textcfg cleaned (`gc.h`, `winmain.c`, `gameloop.c`, `render.c`, `vfs.c`, `dxinit.c`, `gamedata.c`, `textcfg.c`), compiles clean on Linux headless; remaining ~8600 FUN_ stubs to clean TU by TU |
 
----
-
-## Project layout
-
-```
-src/game/           cleaned, compilable C/C++ sources (the recompiled game)
-src/tools/          CLI tools (gcsdf = SDF archive extractor)
-docs/               reverse-engineered format specs (SDF)
-scripts/            Ghidra headless scripts (Java)
-flake.nix           Nix flake: dev shell + Linux/Windows build packages
-toolchain-mingw.cmake  mingw-w64 cross-compile toolchain file
-ghidra-out/         decompiled reference C from Ghidra (gitignored)
-extracted/          unpacked game data (gitignored)
-```
-
----
-
-## References
-
-- Official SDK: `Complete GC SDK` (SDFextract.exe, SDFman, GenEd, mod docs)
-- Game install: your Steam library's install dir for the game (data/Data0.sdf etc.)
-- Decomp inspiration: [zeldaret/tp](https://github.com/zeldaret/tp)
