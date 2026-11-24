@@ -6,7 +6,7 @@ string literals from the original binary are kept verbatim — see README.)
 Source of truth: `ghidra-out/gc.c` (8754 functions, 394,630 lines, raw Ghidra).
 Cleaned TUs live in `src/game/`. Data formats documented in `docs/`.
 
-Last updated: 2026-11-19 (session: **e2e.sh ALL PASS — 23 checks + bulk sweeps over ALL shipped files** (.MOT 1737, .PG 1429, .CUT 91, .PRP 108, .SCT 84, .SQD 477, .ENV 107, .MPD 1741, .MOD 2305, 15/15 missions, headless session_test); headless game loop runs end-to-end; order handlers wired (SetDirectOrder/SetBehaviour/SetFallbackOrder); gc links (8595 stubs)). Known data quirks: LASERPULSE.MOT/.PG, M8/M14.SQD empty.
+Last updated: 2026-11-19 (session: **e2e.sh ALL PASS — 24 checks + bulk sweeps over ALL shipped files** (.MOT 1737, .PG 1429, .CUT 91, .PRP 108, .SCT 84, .SQD 477, .ENV 107, .MPD 1741, .MOD 2305, .OBN/.OBD 158, .CAM 12, 15/15 missions, headless session_test, settings round-trip); every shipped asset format now has a parser; headless game loop runs end-to-end incl. movement+orders+triggers; gc links (8595 stubs)). Known data quirks: LASERPULSE.MOT/.PG, M8/M14.SQD empty.
 
 ## Status legend
 - ✅ done & tested
