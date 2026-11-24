@@ -50,9 +50,15 @@ gc_entity_t *entity_create(const char *ent_name, const char *weapon_name,
     e->team = (uint8_t)(team < 0 ? 0xff : team);
     e->pos[0] = x; e->pos[1] = y; e->pos[2] = z;
     e->pos_copy[0] = x; e->pos_copy[1] = y; e->pos_copy[2] = z;
-    /* ent_def resolved by caller via entdb_find; stored here for convenience */
     (void)ent_name;
     return (gc_entity_t *)e;
+}
+
+void entity_set_def(gc_entity_t *e, const gc_entdef_t *def) {
+    ((entity_full_t *)e)->ent_def = (void *)def;
+}
+const gc_entdef_t *entity_get_def(const gc_entity_t *e) {
+    return (const gc_entdef_t *)((const entity_full_t *)e)->ent_def;
 }
 
 void entity_destroy(gc_entity_t *e) {

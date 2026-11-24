@@ -1,6 +1,7 @@
 /* Headless game session: mission load + script start + per-frame step. */
 #include "session.h"
 #include "gc.h"
+#include "entity.h"
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -49,6 +50,12 @@ int session_start(gc_session_t *s) {
 
 int session_step(gc_session_t *s, float dt) {
     s->frame++;
-    /* triggers: team 0 at first squad's... use origin for headless */
-    return trigger_eval(&s->triggers, &s->mission.scripts, &s->ctx, dt, 0, 0, 0);
+    int fired = trigger_eval(&s->triggers, &s->mission.scripts, &s->ctx, dt, 0, 0, 0);
+    /* step movement of all spawned entities that have an order */
+    for (int i = 0; i < s->ctx.ent_count; i++) {
+        gc_entity_t *e = (gc_entity_t *)s->ctx.ents[i];
+        const gc_entdef_t *def = entity_get_def(e);
+        if (def) entity_step(e, def, dt);
+    }
+    return fired;
 }

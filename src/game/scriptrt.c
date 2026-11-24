@@ -66,10 +66,12 @@ int scriptrt_exec(const gc_action_t *act, gc_script_db_t *db, gc_gamectx_t *ctx)
             float y = strtof(act->args[8], NULL);
             float z = strtof(act->args[9], NULL);
             const gc_entdef_t *def = entdb_find(g_entdb, ent_id);
-            (void)def;
             gc_entity_t *e = entity_create(ent_id, act->arg_count > 6 ? act->args[6] : NULL,
                                            x, y, z, team);
-            if (e) ctx->ents[ctx->ent_count++] = e;
+            if (e) {
+                entity_set_def(e, def);
+                ctx->ents[ctx->ent_count++] = e;
+            }
         }
         return 1;
     }

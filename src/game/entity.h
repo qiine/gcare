@@ -32,6 +32,9 @@ typedef struct gc_entity {
  * Cleaned from FUN_004bb4f0 (CL_Entity::Create). */
 gc_entity_t *entity_create(const char *ent_name, const char *weapon_name,
                            float x, float y, float z, int team);
+/* attach the entity definition (movement/combat stats) to a spawned entity */
+void entity_set_def(gc_entity_t *e, const gc_entdef_t *def);
+const gc_entdef_t *entity_get_def(const gc_entity_t *e);
 void entity_destroy(gc_entity_t *e);
 
 /* Movement (from ENT MoverType/Acceleration/MaxSpeed/TurnSpeed fields).
