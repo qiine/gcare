@@ -14,19 +14,26 @@ extern "C" {
  * Vtable at PTR_FUN_00611fe4. Struct >= 0xd8 bytes. */
 typedef struct gc_entity {
     void    *vtable;            /* +0x00 */
-    void    *owner;             /* +0x04? set later to ent type (FUN_00420cd0 result at +4) */
+    void    *ent_def;           /* +0x04 entity type (FUN_00420cd0 result) */
     void    *weapon;            /* +0x08 weapon data (FUN_00427680 result) */
     void    *model;             /* +0x0c */
     float    rand_anim;         /* +0x18: rand()%10000 * scale */
     uint8_t  team;              /* +0x20: 0xff = none */
     uint8_t  flag_21;           /* +0x21 */
     float    field_2e;          /* +0x2e: from g_config+0x198 */
-    /* ... many more fields up to 0xd4 ... */
-    float    pos[3];            /* +0x44,0x48,0x4c: x,y,z */
+    float    cur_pos[3];        /* +0x38,0x3c,0x40: current position */
+    float    pos[3];            /* +0x44,0x48,0x4c: prev position */
     float    pos2[3];           /* +0x50,0x54,0x58 */
-    float    pos_copy[3];       /* +0x78,0x7c,0x80 = copy of pos */
-    float    pos_copy2[3];      /* +0x84,0x88,0x8c */
+    float    dir[3];            /* +0x5c,0x60,0x64: heading */
+    float    vel[3];            /* +0x68,0x6c,0x70 / 0x74 */
+    float    net_pos[3];        /* +0x78,0x7c,0x80: last networked position */
+    float    net_dir[3];        /* +0x84,0x88,0x8c: last networked direction */
+    /* ... up to >= 0xd8; vtable PTR_FUN_00611fe4 */
 } gc_entity_t;
+
+/* Apply a network entity-update (CL_Entity::ParseUpdate, FUN_004bb920):
+ * net_pos/net_dir are absolute; copies into cur_pos/pos. */
+void entity_apply_update(gc_entity_t *e, const float pos[3], const float dir[3]);
 
 /* Create an entity of the given type name at position. Returns NULL on error.
  * Cleaned from FUN_004bb4f0 (CL_Entity::Create). */

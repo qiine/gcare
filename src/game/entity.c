@@ -11,21 +11,24 @@
  * padded struct and use the known offsets. */
 typedef struct {
     void    *vtable;            /* +0x00 */
-    void    *ent_def;           /* +0x04 entity type (FUN_00420cd0 result) */
+    void    *ent_def;           /* +0x04 */
     void    *weapon;            /* +0x08 */
     void    *model;             /* +0x0c */
     float    rand_anim;         /* +0x18 */
     uint8_t  team;              /* +0x20 */
     uint8_t  flag_21;           /* +0x21 */
     float    field_2e;          /* +0x2e */
-    uint8_t  pad[0x44 - 0x2f];
-    float    pos[3];            /* +0x44 */
-    float    dir[3];            /* +0x50 */
-    uint8_t  pad2[0x78 - 0x5c];
-    float    pos_copy[3];       /* +0x78 */
-    float    pos_copy2[3];      /* +0x84 */
+    uint8_t  pad[0x38 - 0x2f];
+    float    cur_pos[3];        /* +0x38,0x3c,0x40 */
+    float    pos[3];            /* +0x44,0x48,0x4c (prev) */
+    float    pos2[3];           /* +0x50,0x54,0x58 */
+    float    dir[3];            /* +0x5c,0x60,0x64 */
+    float    vel[3];            /* +0x68,0x6c,0x70 */
+    float    vel2;              /* +0x74 */
+    float    net_pos[3];        /* +0x78,0x7c,0x80 */
+    float    net_dir[3];        /* +0x84,0x88,0x8c */
     uint8_t  pad3[0xd8 - 0x90];
-    /* movement state (beyond the original 0xd8 struct, our extension) */
+    /* movement state (our extension beyond the original 0xd8 struct) */
     float    tgt[2];            /* move target x,z */
     int      has_target;
     float    speed;             /* current speed */
@@ -49,9 +52,28 @@ gc_entity_t *entity_create(const char *ent_name, const char *weapon_name,
     }
     e->team = (uint8_t)(team < 0 ? 0xff : team);
     e->pos[0] = x; e->pos[1] = y; e->pos[2] = z;
-    e->pos_copy[0] = x; e->pos_copy[1] = y; e->pos_copy[2] = z;
+        e->cur_pos[0] = x; e->cur_pos[1] = y; e->cur_pos[2] = z;
+    e->pos[0] = x; e->pos[1] = y; e->pos[2] = z;
+    e->net_pos[0] = x; e->net_pos[1] = y; e->net_pos[2] = z;
     (void)ent_name;
     return (gc_entity_t *)e;
+}
+
+void entity_apply_update(gc_entity_t *e, const float pos[3], const float dir[3]) {
+    entity_full_t *f = (entity_full_t *)e;
+    /* prev = cur */
+    f->pos[0] = f->cur_pos[0]; f->pos[1] = f->cur_pos[1]; f->pos[2] = f->cur_pos[2];
+    /* cur = net */
+    f->cur_pos[0] = pos[0]; f->cur_pos[1] = pos[1]; f->cur_pos[2] = pos[2];
+    f->net_pos[0] = pos[0]; f->net_pos[1] = pos[1]; f->net_pos[2] = pos[2];
+    f->net_dir[0] = dir[0]; f->net_dir[1] = dir[1]; f->net_dir[2] = dir[2];
+    /* normalize dir to [0, 2pi) per FUN_004bb920 (fmod 2pi) */
+    for (int i = 0; i < 3; i++) {
+        float v = f->net_dir[i];
+        while (v < 0) v += 2 * 3.14159265f;
+        while (v >= 2 * 3.14159265f) v -= 2 * 3.14159265f;
+        f->net_dir[i] = v;
+    }
 }
 
 void entity_set_def(gc_entity_t *e, const gc_entdef_t *def) {
@@ -70,7 +92,7 @@ float entity_speed(const gc_entity_t *e) {
 }
 void entity_pos(const gc_entity_t *e, float *x, float *y, float *z) {
     const entity_full_t *f = (const entity_full_t *)e;
-    *x = f->pos[0]; *y = f->pos[1]; *z = f->pos[2];
+    *x = f->cur_pos[0]; *y = f->cur_pos[1]; *z = f->cur_pos[2];
 }
 
 void entity_order_move(gc_entity_t *e, float tx, float tz) {
@@ -84,8 +106,8 @@ void entity_order_move(gc_entity_t *e, float tx, float tz) {
 void entity_step(gc_entity_t *e, const gc_entdef_t *def, float dt) {
     entity_full_t *f = (entity_full_t *)e;
     if (!f->has_target || !def) return;
-    float dx = f->tgt[0] - f->pos[0];
-    float dz = f->tgt[1] - f->pos[2];
+    float dx = f->tgt[0] - f->cur_pos[0];
+    float dz = f->tgt[1] - f->cur_pos[2];
     float dist = sqrtf(dx * dx + dz * dz);
     if (dist < 0.5f) { f->has_target = 0; f->speed = 0; return; }
     float want = atan2f(dz, dx);
@@ -100,8 +122,9 @@ void entity_step(gc_entity_t *e, const gc_entdef_t *def, float dt) {
     /* accelerate */
     f->speed += def->acceleration * dt;
     if (f->speed > def->max_speed) f->speed = def->max_speed;
-    /* move */
-    f->pos[0] += cosf(f->heading) * f->speed * dt;
-    f->pos[2] += sinf(f->heading) * f->speed * dt;
-    f->pos_copy[0] = f->pos[0]; f->pos_copy[1] = f->pos[1]; f->pos_copy[2] = f->pos[2];
+    /* move: prev = cur, cur += step */
+    f->pos[0] = f->cur_pos[0]; f->pos[1] = f->cur_pos[1]; f->pos[2] = f->cur_pos[2];
+    f->cur_pos[0] += cosf(f->heading) * f->speed * dt;
+    f->cur_pos[2] += sinf(f->heading) * f->speed * dt;
+    f->net_pos[0] = f->cur_pos[0]; f->net_pos[1] = f->cur_pos[1]; f->net_pos[2] = f->cur_pos[2];
 }
