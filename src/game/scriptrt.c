@@ -74,8 +74,47 @@ int scriptrt_exec(const gc_action_t *act, gc_script_db_t *db, gc_gamectx_t *ctx)
         return 1;
     }
     if (strcasecmp(c, "CreateTrigger") == 0)  { ctx->triggers_created++; return 1; }
+    if (strcasecmp(c, "SetDirectOrder") == 0) {
+        ctx->direct_orders++;
+        if (act->arg_count > 0) scriptrt_order_kind(act->args[0]);
+        return 1;
+    }
+    if (strcasecmp(c, "SetBehaviour") == 0) {
+        ctx->behaviours++;
+        if (act->arg_count > 0) scriptrt_behaviour_kind(act->args[0]);
+        return 1;
+    }
+    if (strcasecmp(c, "SetFallbackOrder") == 0) {
+        ctx->fallback_orders++;
+        if (act->arg_count > 0) scriptrt_fallback_kind(act->args[0]);
+        return 1;
+    }
     if (strcasecmp(c, "AddDropzone") == 0)    { ctx->dropzones_added++; return 1; }
     if (strcasecmp(c, "TutorialThing") == 0)  { ctx->tutorial_things++; return 1; }
     /* remaining commands: accepted, no-op for now */
     return 1;
+}
+
+int scriptrt_order_kind(const char *w) {
+    if (!w) return -1;
+    if (strcasecmp(w, "ATTACK") == 0) return ORDER_ATTACK;
+    if (strcasecmp(w, "GUARD") == 0) return ORDER_GUARD;
+    if (strcasecmp(w, "DEFEND") == 0) return ORDER_DEFEND;
+    return -1;
+}
+int scriptrt_fallback_kind(const char *w) {
+    if (!w) return -1;
+    if (strcasecmp(w, "STAND_GROUND") == 0) return FB_STAND_GROUND;
+    if (strcasecmp(w, "PATROL") == 0) return FB_PATROL;
+    if (strcasecmp(w, "HOLD") == 0) return FB_HOLD;
+    if (strcasecmp(w, "SCOUT") == 0) return FB_SCOUT;
+    if (strcasecmp(w, "FOLLOW") == 0) return FB_FOLLOW;
+    return -1;
+}
+int scriptrt_behaviour_kind(const char *w) {
+    if (!w) return -1;
+    if (strcasecmp(w, "AGGRESSIVE") == 0) return BEHAV_AGGRESSIVE;
+    if (strcasecmp(w, "NORMAL") == 0) return BEHAV_NORMAL;
+    if (strcasecmp(w, "CHICKEN") == 0) return BEHAV_CHICKEN;
+    return -1;
 }

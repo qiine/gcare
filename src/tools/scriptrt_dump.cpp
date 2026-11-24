@@ -38,6 +38,7 @@ static int load_entdb(const char *root, gc_entdb_t *db) {
 int main(int argc, char **argv) {
     const char *path = argc > 1 ? argv[1]
         : "extracted/DARKCONS0.sdf/MISSIONS/M1/M1.SCT";
+    const char *script = argc > 2 ? argv[2] : "START";
     FILE *f = std::fopen(path, "rb");
     if (!f) { std::perror(path); return 1; }
     std::fseek(f, 0, SEEK_END); long size = std::ftell(f); std::fseek(f, 0, SEEK_SET);
@@ -56,12 +57,13 @@ int main(int argc, char **argv) {
 
     gc_gamectx_t ctx;
     memset(&ctx, 0, sizeof ctx);
-    int r = scriptrt_run(&db, "START", &ctx);
-    std::printf("%s: %d scripts; START run ret=%d\n", path, n, r);
-    std::printf("  scripts_run=%d entities=%d (spawned=%d) triggers=%d dropzones=%d msgs=%d tutorial=%d soundtrack=%s result=%d\n",
+    int r = scriptrt_run(&db, script, &ctx);
+    std::printf("%s: %d scripts; %s run ret=%d\n", path, n, script, r);
+    std::printf("  scripts_run=%d entities=%d (spawned=%d) triggers=%d dropzones=%d msgs=%d tutorial=%d soundtrack=%s result=%d orders=%d/%d/%d\n",
                 ctx.scripts_run, ctx.entities_added, ctx.ent_count, ctx.triggers_created,
                 ctx.dropzones_added, ctx.message_shown, ctx.tutorial_things,
-                ctx.last_soundtrack, ctx.mission_result);
+                ctx.last_soundtrack, ctx.mission_result,
+                ctx.direct_orders, ctx.behaviours, ctx.fallback_orders);
     std::free(buf);
     return r ? 0 : (n > 0 ? 0 : 1);  /* parsed + ran = pass */
 }
