@@ -47,6 +47,7 @@ add_executable(gc
     src/game/session.c
     src/game/mod.c
     src/game/obn.c
+    src/game/settings.c
 )
 # Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
 if(WIN32)
@@ -111,6 +112,9 @@ add_executable(mod_dump src/tools/mod_dump.cpp src/game/mod.c)
 
 # Mission text (.OBN/.OBD) dumper
 add_executable(obn_dump src/tools/obn_dump.cpp src/game/obn.c src/game/loc.c)
+
+# Settings (gcvideo.dat) round-trip test
+add_executable(settings_test src/tools/settings_test.cpp src/game/settings.c src/game/globals.c)
 
 # Script runtime dumper (executes START script, spawns real entities)
 add_executable(scriptrt_dump src/tools/scriptrt_dump.cpp

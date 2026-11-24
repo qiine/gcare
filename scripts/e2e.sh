@@ -35,6 +35,7 @@ run combat_test         "$BUILD/combat_test" "$MG/WEAPONS.TXT"
 run trigger_test        "$BUILD/trigger_test" "$M1/M1.SCT"
 run move_test           "$BUILD/move_test" extracted/DARKCONS0.sdf/ENTFILES/WC_AAVEHICLE.ENT
 run session_test        "$BUILD/session_test" extracted/DARKCONS0.sdf M1 300
+run settings_test       "$BUILD/settings_test"
 bulk_trig() { tot=0; ok=0;
     while IFS= read -r f; do tot=$((tot+1)); "$BUILD/trigger_test" "$f" > /dev/null 2>&1 && ok=$((ok+1)); done <<EOF
 $(find extracted -name '*.SCT')
