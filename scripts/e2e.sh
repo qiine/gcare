@@ -66,6 +66,7 @@ bulk PRP "$BUILD/prp_dump"
 bulk SCT "$BUILD/scriptrt_dump"
 bulk SQD "$BUILD/sqd_dump"
 bulk ENV "$BUILD/env_dump"
+bulk MPD "$BUILD/mpd_dump"
 # every campaign mission loads fully (all 7 file types)
 mtot=0; mok=0
 for d in extracted/DARKCONS0.sdf/MISSIONS/M*/; do n=$(basename "$d"); mtot=$((mtot+1)); "$BUILD/mission_dump" extracted/DARKCONS0.sdf "$n" > /dev/null 2>&1 && mok=$((mok+1)); done

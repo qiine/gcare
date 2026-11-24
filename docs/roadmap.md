@@ -90,7 +90,7 @@ Recompiled dispatches by command name - 29 commands documented in map-format.md.
 | .PAL | 3666 | 256x4 BGRA palette (0x400 bytes) | ✅ trivial |
 | .WAV | 3406 | RIFF WAVE | ✅ standard |
 | .MOD | 2305 | entity model binary: 12B zero + dims + name x2 + mesh data (parser FUN_00449df0 area / anim struct 0xd8) | 🟡 partially decoded |
-| .MPD | 1741 | music/voice, custom (starts 17 10 1b 41 ff f3...) = MP3-ish | ⬜ |
+| .MPD | 1741 | 4-byte header (u32) + raw MP3 stream (sync 0xFFF3 at offset 4) | ✅ mpd_dump 1741/1741 |
 | .MOT | 1738 | LightWave motion "LWMO" text: magic, version, channels, frames, then per-frame (5 ints + 9 floats) | ✅ mot.c 1737/1738 |
 | .PG | 1430 | particle gen text: TEXTURE/ANIM_TIME/V0/VMAX/BEGIN_PHASE... | ✅ pg.c 1429/1430 |
 | .ENT | 856 | entity defs, token text | ✅ textcfg done (316/316) |

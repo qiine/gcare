@@ -101,6 +101,9 @@ add_executable(pg_dump src/tools/pg_dump.cpp src/game/pg.c)
 # Movie script (.CUT) dumper (reuses sct tree parser)
 add_executable(cut_dump src/tools/cut_dump.cpp src/game/sct.c)
 
+# MPD music inspector (4-byte header + MP3)
+add_executable(mpd_dump src/tools/mpd_dump.cpp)
+
 # Script runtime dumper (executes START script, spawns real entities)
 add_executable(scriptrt_dump src/tools/scriptrt_dump.cpp
     src/game/scriptrt.c src/game/script.c src/game/sct.c src/game/entdb.c
