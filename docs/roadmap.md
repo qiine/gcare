@@ -1,4 +1,7 @@
-# RE roadmap: what's done, what's left
+# gcare roadmap: what's done, what's left
+
+(Project renamed to **gcare**; prose avoids the game's trademarks. Functional
+string literals from the original binary are kept verbatim — see README.)
 
 Source of truth: `ghidra-out/gc.c` (8754 functions, 394,630 lines, raw Ghidra).
 Cleaned TUs live in `src/game/`. Data formats documented in `docs/`.
