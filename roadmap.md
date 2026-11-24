@@ -109,6 +109,7 @@ Recompiled dispatches by command name - 29 commands documented in map-format.md.
 | .MBX | 79 | mailbox text (// comments + BEGIN TEXT blocks) | ✅ obn-style |
 | .SCT/.OBN | ~240 | scripts + mission text | ✅ sct.c / obn.c |
 | .LWO | few | LightWave 3D "FORM...LWOB" | ✅ standard |
+| .BIK | 13 | RAD Bink video ("BIKi" magic) - cutscenes | ✅ standard (ffmpeg/rad) |
 | .JPG | 66 | standard JPEG | ✅ standard |
 
 ## 4. Suggested order of attack
