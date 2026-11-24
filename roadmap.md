@@ -125,7 +125,7 @@ Recompiled dispatches by command name - 29 commands documented in map-format.md.
 5. **Renderer** (0x520000-0x53ffff) — DirectDraw, biggest visual payoff. Windows-only.
 6. **UI/menus** (0x440000-0x47ffff) — ✅ DIALOGS/*.TXT widget layouts parsed (dialog.c, 347/347 files; PICTURE/BUTTON/TEXT/LIST/...); remaining: widget runtime + MFC replacement on Windows.
 7. **Audio** — dsound wrappers + .WAV/.MPD playback.
-8. **Netcode** — replace Titan/WON (0x580000-0x5bffff) with own impl or stub for single-player. Single-player path already works headless.
+8. **Netcode** — 🟡 protocol mapped: CL_Session::Parse* (0x4a2xxx) — u16 entity ids into a 600-entry table (DAT_006e6320); messages: CreateEntity (FUN_004a2610), DestroyEntity (FUN_004a26b0), EntityUpdate, CreateProjectile, SquadStats, PowerUpdate, SoundTrack, PingReply, EntityCache/WeaponCache/MovieCache, SetupComplete, HandleCommand (IGC). Replace Titan/WON (0x580000-0x5bffff) with own impl or stub for single-player; single-player already works headless.
 9. **Replace third-party**: ImageMagick -> stb_image, ad API -> drop, HTTP -> own/skip.
 
 ## 5. Build targets
