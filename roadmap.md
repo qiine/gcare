@@ -6,7 +6,7 @@ string literals from the original binary are kept verbatim — see README.)
 Source of truth: `ghidra-out/gc.c` (8754 functions, 394,630 lines, raw Ghidra).
 Cleaned TUs live in `src/game/`. Data formats documented in `docs/`.
 
-Last updated: 2026-11-19 (session: **e2e.sh ALL PASS — 23 checks** incl. bulk sweeps over every shipped data file + 15/15 missions + headless session_test; **headless game loop runs end-to-end** (session.c: M1 loads, START spawns 41 entities, 12 triggers fire, mission ends); gc links (8595 stubs, regen via scripts/gen_stubs.py)). Known data quirks: LASERPULSE.MOT/.PG, M8/M14.SQD empty.
+Last updated: 2026-11-19 (session: **e2e.sh ALL PASS — 23 checks + bulk sweeps over ALL shipped files** (.MOT 1737, .PG 1429, .CUT 91, .PRP 108, .SCT 84, .SQD 477, .ENV 107, .MPD 1741, .MOD 2305, 15/15 missions, headless session_test); headless game loop runs end-to-end; order handlers wired (SetDirectOrder/SetBehaviour/SetFallbackOrder); gc links (8595 stubs)). Known data quirks: LASERPULSE.MOT/.PG, M8/M14.SQD empty.
 
 ## Status legend
 - ✅ done & tested
@@ -111,7 +111,7 @@ Recompiled dispatches by command name - 29 commands documented in map-format.md.
 1. ~~**Data parsers** (0x420000-0x43ffff)~~ — ✅ DONE: ENT/WEAPONS/EQUIPMENT/ATM/TEC/LOC/PRP/SCT/SQD all parse E2E.
 2. **Map/session load** (0x4e0000) — ✅ DONE: mission.c loads all 7 mission file types through the real VFS API; 15/15 campaign missions pass in e2e.sh.
 3. **Script engine** (0x500000) — ✅ parser + dispatcher + runtime done (script.c/scriptrt.c, 84/84 .SCT run via e2e.sh); remaining: real AddEntity/CreateTrigger handlers (need entity/trigger systems)
-4. **Entity/combat** (0x4a0000-0x4dffff) — ✅ FULL HEADLESS LOOP WORKS: session.c loads mission, runs scripts, spawns entities, fires triggers, steps movement (session_test in e2e). entdb 316/316, combat 245/245, triggers 84/84, movement OK. **← remaining**: squad logic, orders (SetDirectOrder/SetBehaviour), combat targeting, netcode sync
+4. **Entity/combat** (0x4a0000-0x4dffff) — ✅ FULL HEADLESS LOOP WORKS: session.c loads mission, runs scripts, spawns entities, fires triggers, steps movement, applies orders (session_test + scriptrt order handlers in e2e). entdb 316/316, combat 245/245, triggers 84/84, movement OK, orders OK. **← remaining**: combat targeting, squad group logic, netcode sync
 5. **Renderer** (0x520000-0x53ffff) — DirectDraw (Windows-only; can't test headless). .SWD texture path mapped (pixels + .PAL palette + sibling .TGA dims, FUN_00521420); .MOD binary partially decoded. **← next major**
 4. **Entity/combat** (0x4a0000-0x4dffff) — the actual RTS gameplay.
 3. **Script engine** (0x500000) — mission trigger logic (CreateTrigger TeamEnterArea/Random...).
