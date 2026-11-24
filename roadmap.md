@@ -103,7 +103,11 @@ Recompiled dispatches by command name - 29 commands documented in map-format.md.
 | .TXT/.SQD/.LOC/.PRP/.ENV/.OBD/.OBN/.ATM/.DSC/.SES/.MS2 | ~2500 | token text configs | ✅ all parsed (see tools) |
 | .CUT | 91 | movie script [FRAME N] blocks | ✅ cut_dump 91/91 (sct tree parser) |
 | .MAP | 79 | GenEd binary, 1024x1024x16B grid | ⬜ format noted |
-| .SLP/.MIS/.SE2/.TEM/.MBX/.SCT/.OBN | ~600 | mission binary/text mix | ⬜ |
+| .SLP/.MIS | ~180 | .SLP=raw 512x512 slope grid; .MIS=24B mission header | ✅ decoded |
+| .SE2 | 80 | special-equipment/sky model binary (u32 + floats + name) | 🟡 header mapped |
+| .TEM | 79 | mission meta text (FLAGZONE MISSION, Terrain, Teams, ...) | ✅ plain text |
+| .MBX | 79 | mailbox text (// comments + BEGIN TEXT blocks) | ✅ obn-style |
+| .SCT/.OBN | ~240 | scripts + mission text | ✅ sct.c / obn.c |
 | .LWO | few | LightWave 3D "FORM...LWOB" | ✅ standard |
 | .JPG | 66 | standard JPEG | ✅ standard |
 
