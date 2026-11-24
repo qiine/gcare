@@ -75,6 +75,7 @@ $(find extracted -name "*.$e1" -o -name "*.$e2")
 EOF
     echo "bulk .$e1/.$e2: $ok/$tot"; [ "$ok" = "$tot" ] || fail=1; }
 bulk2 OBN OBD "$BUILD/obn_dump"
+bulk CAM "$BUILD/campaign_dump"
 # every campaign mission loads fully (all 7 file types)
 mtot=0; mok=0
 for d in extracted/DARKCONS0.sdf/MISSIONS/M*/; do n=$(basename "$d"); mtot=$((mtot+1)); "$BUILD/mission_dump" extracted/DARKCONS0.sdf "$n" > /dev/null 2>&1 && mok=$((mok+1)); done
