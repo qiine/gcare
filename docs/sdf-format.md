@@ -1,7 +1,7 @@
-# Ground Control `.sdf` archive format
+# `.sdf` archive format
 
-Reverse engineered from the shipped game (GOG Anthology) and the official
-`SDFextract.exe` (Massive Entertainment, 2001) via Ghidra decompilation.
+Reverse engineered from the shipped release and the official
+the official `SDFextract.exe` (2001) via Ghidra decompilation.
 All integers little-endian.
 
 ## File header
@@ -16,7 +16,7 @@ All integers little-endian.
 0x10  ...   directory blob  (obfuscated)
 ```
 
-Version is `(magic >> 24) & 0x3f` (7 for all Anthology archives).
+Version is `(magic >> 24) & 0x3f` (7 for all shipped archives).
 
 ## Obfuscation (rolling XOR, "FUN_00401270" in SDFextract.exe)
 
@@ -48,5 +48,5 @@ entry:  u32 field0   // files: compressed size; directories: sub-entry count
 
 ## Tool
 
-`cargo run -- <file.sdf> <outdir>` extracts the full tree (28k+ files from the
-Anthology). See `src/sdf.rs`.
+The SDF parser lives in `src/game/sdf.c` / `sdf_dir.c` (C). It was used to
+extract the full tree (28k+ files from the shipped release).

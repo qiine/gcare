@@ -1,10 +1,10 @@
 #ifndef GC_H
 #define GC_H
 
-/* Master header for the Ground Control recompilation.
+/* Master header for the gcare recompilation.
  * Cleaned from the decompiled gc.exe (ghidra-out/gc.c).
  *
- * The original is a Win32 / DirectX 7 game (Massive Entertainment, 2000).
+ * The original is a Win32 / DirectX 7 game from 2000.
  * Globals that were DAT_xxxxxxxx in the decomp are named here; the addresses
  * are kept in comments so they can be matched back to the binary. */
 

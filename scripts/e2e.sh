@@ -1,5 +1,5 @@
 #!/bin/sh
-# E2E regression suite for the GroundControlRE parsers.
+# E2E regression suite for the gcare parsers.
 # Builds all tools and runs each against shipped game data (extracted/).
 # Exit 0 = all pass. Run from the repo root:  scripts/e2e.sh [builddir]
 set -u

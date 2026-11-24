@@ -1,4 +1,4 @@
-/* Token-based text config parser for Ground Control data files.
+/* Token-based text config parser for the game's data files.
  * Cleaned from the tokenizer FUN_005e8980 + parser pattern in FUN_004212c0.
  *
  * Model: whitespace-delimited tokens, "//" skips to end of line.

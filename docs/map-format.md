@@ -1,4 +1,4 @@
-# Ground Control mission file formats
+# Mission file formats
 
 From `extracted/DARKCONS0.sdf/MISSIONS/M1/` and the decompiled loaders
 (`FUN_004a1640` = `CL_Session::SetupWorld`, `FUN_004e5950` = `Map::Load`, ...).

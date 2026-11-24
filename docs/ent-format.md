@@ -1,4 +1,4 @@
-# Ground Control `.ENT` entity definition format
+# `.ENT` entity definition format
 
 Reverse engineered from extracted `ENTFILES/*.ENT` (316 files in DARKCONS0.sdf)
 and the decompiled parser `FUN_004212c0` @ 0x004212c0 in `ghidra-out/gc.c`.

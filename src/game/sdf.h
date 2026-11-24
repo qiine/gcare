@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-/* Rolling XOR obfuscation used by Ground Control .sdf archives.
+/* Rolling XOR obfuscation used by the game's .sdf archives.
  * Cleaned from FUN_00410b80 in the decompiled gc.exe. */
 void sdf_deobfuscate(uint32_t *buf, uint32_t size, uint32_t version);
 

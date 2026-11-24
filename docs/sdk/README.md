@@ -1,18 +1,16 @@
-# Official GC SDK reference docs
+# Official SDK reference (local only)
 
-Copied from the local SDK copy (gitignored, contains upstream binaries):
+The original developer's SDK (SDF packer/extractor, map editor, squad/briefing
+editors, heightmaps) is kept **outside this repo** (gitignored) because it
+contains upstream binaries and verbatim third-party docs:
+
 - repo-local: `Complete GC SDK/`
-- also at: `/home/qm/Personal/Assets/Software/RepoHub/Tools/Media/VideoGames/GroundControl/Complete GC SDK/`
-These are the original Massive Entertainment SDK documents:
+- also at: `~/Personal/Assets/Software/RepoHub/Tools/Media/VideoGames/.../Complete GC SDK/`
 
-| File | Tool | Notes |
-|---|---|---|
-| `SDFman.txt` | SDFman.exe | SDF archive packer - confirms mod SDFs: `<name>0.sdf` (data), `<name>1.sdf` (streaming: sound/music/video) |
-| `SDFextract.txt` | SDFextract.exe | Official extractor (we decompiled this into `ghidra-out/sdfextract.c`) |
-| `GC-MOD-SDK2-ReadMe1st.TXT` | Mod SDK 2.0 | Testbed setup: extract all SDFs into `Testbed/`, mod via `mods/<name>0.sdf` + `mods/<name>1.sdf` |
-| `Mp3ToMpd-readme.txt` | Mp3ToMpd.exe | MP3 -> MPD (game music format) converter |
-| `SqdED_manual.txt` | SqdEd.exe | Squad file editor manual |
-| `readme.txt` (gcheightmaps) | - | Mission heightmap TGA naming: `Mission<N>HeightMap.tga`, `W_Mission<N>...` (World?) |
+Useful facts learned from it (summarized here, so the verbatim docs don't need
+to be tracked):
 
-The `.doc` files (GenEd manual, BrfEd2 manual, GC-MOD-SDK2-Main.doc, groundcontrolmodsdk.doc)
-are binary Word docs - kept in `Complete GC SDK/` only.
+- Mod archives are `<name>0.sdf` (data) + `<name>1.sdf` (streaming: sound/music/video).
+- Mods load from `mods/<name>0.sdf` + `mods/<name>1.sdf` (see `PACKMOD` handling).
+- Mission heightmaps are plain TGAs named `Mission<N>HeightMap.tga` (+ `W_` prefixed).
+- `SDFextract.exe` is the official extractor (we decompiled it: `ghidra-out/sdfextract.c`).

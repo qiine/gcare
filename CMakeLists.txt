@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(GroundControlRE C CXX)
+project(gcare C CXX)
 
 # Recompilation target: the decompiled gc.exe, cleaned TU by TU under src/game/.
 # Reference binary for comparison: the original gc.exe (not included).

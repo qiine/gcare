@@ -1,12 +1,26 @@
-# GroundControlRE
+# gcare
 
-Reverse engineering of **Ground Control Anthology** (Massive Entertainment, 2000),
-a real-time tactics game. The goal is a clean, compilable C/C++ recompilation of
-the original `gc.exe`, in the spirit of decomp projects like zeldaret/tp.
+**G**round **C**ontrol **A**nthology **R**everse **E**ngineered.
+
+Static reverse engineering of a 2000-era real-time tactics game: a clean,
+compilable C/C++ recompilation of the original `gc.exe`, in the spirit of
+decomp projects like zeldaret/tp. All analysis is static (Ghidra headless);
+the original binary is never executed here.
 
 This repository contains **no game assets and no original binary code**. You
-need an existing copy of the game (Steam: `steamapps/common/Ground Control
-Anthology/`).
+need an existing legally obtained copy of the game to extract data from and
+to compare against (look in your Steam library install directory).
+
+> Note: the project name and prose avoid the game's trademarks, but functional
+> string literals (window class, UI text, asset filenames) are kept verbatim
+> because they are part of the original binary's behavior.
+
+## Publishing
+
+The repo is intended to be safe to publish: it contains **no game assets, no
+original binary, and no verbatim third-party SDK documents** (the local SDK
+copy is gitignored). What remains is our own clean-room-style C/C++ code plus
+format documentation. Renaming the repo to `gcare` on GitHub is recommended.
 
 Targets: **Linux** and **Windows 10/11** (32-bit, via mingw-w64 cross-compile).
 Languages: **C/C++** for all code; **Java** only for the Ghidra headless
@@ -44,7 +58,7 @@ The reverse-engineering pipeline has three stages:
 The game ships its assets in obfuscated `.sdf` archives. `gcsdf` decodes them:
 
 ```sh
-gcsdf "/path/to/Ground Control Anthology/data/Data0.sdf" extracted/
+gcsdf "/path/to/game-install/data/Data0.sdf" extracted/
 ```
 
 All 10 archives (~28,000 files) can be extracted this way. The format is fully
@@ -107,5 +121,5 @@ extracted/          unpacked game data (gitignored)
 ## References
 
 - Official SDK: `Complete GC SDK` (SDFextract.exe, SDFman, GenEd, mod docs)
-- Game install: `steamapps/common/Ground Control Anthology/`
+- Game install: your Steam library's install dir for the game (data/Data0.sdf etc.)
 - Decomp inspiration: [zeldaret/tp](https://github.com/zeldaret/tp)

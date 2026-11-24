@@ -1,7 +1,7 @@
 /* Game state machine, cleaned from FUN_004018a0 @ 0x004018a0 in gc.c.
  *
  * The game runs as a state machine (app->state, param_1[1] in the decomp):
- *   0-2: play intro videos (sierra.bik, massive.bik, intro.bik)
+ *   0-2: play intro videos (publisher logos + intro .bik files)
  *   3:   load (FUN_0045a3c0)
  *   4:   main menu (FUN_00401f30)
  *   5:   FUN_00402020

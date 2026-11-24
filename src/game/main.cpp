@@ -1,4 +1,4 @@
-// Entry point for the recompiled Ground Control binary.
+// Entry point for the recompiled game binary.
 // Decompiled reference: ghidra-out/gc.c (8754 functions).
 //
 // On Windows: calls gc_winmain() (the cleaned FUN_00404210).
