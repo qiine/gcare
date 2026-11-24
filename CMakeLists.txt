@@ -45,6 +45,7 @@ add_executable(gc
     src/game/combat.c
     src/game/trigger.c
     src/game/session.c
+    src/game/mod.c
 )
 # Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
 if(WIN32)
@@ -103,6 +104,9 @@ add_executable(cut_dump src/tools/cut_dump.cpp src/game/sct.c)
 
 # MPD music inspector (4-byte header + MP3)
 add_executable(mpd_dump src/tools/mpd_dump.cpp)
+
+# MOD model header dumper
+add_executable(mod_dump src/tools/mod_dump.cpp src/game/mod.c)
 
 # Script runtime dumper (executes START script, spawns real entities)
 add_executable(scriptrt_dump src/tools/scriptrt_dump.cpp

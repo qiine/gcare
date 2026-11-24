@@ -89,7 +89,7 @@ Recompiled dispatches by command name - 29 commands documented in map-format.md.
 | .SWD | 3682 | 8-bit palette-index pixels, dims from sibling .TGA; decoded via .PAL (256x4 BGRA) + RGB565 (FUN_00521420, quant table FUN_0051df70) | 🟡 path mapped, delta decode in FUN_00521420 |
 | .PAL | 3666 | 256x4 BGRA palette (0x400 bytes) | ✅ trivial |
 | .WAV | 3406 | RIFF WAVE | ✅ standard |
-| .MOD | 2305 | entity model binary: 12B zero + dims + name x2 + mesh data (parser FUN_00449df0 area / anim struct 0xd8) | 🟡 partially decoded |
+| .MOD | 2305 | binary model: 23B header (12B + u16 + u16 + u32 + 3B) + model name cstr + file-base cstr, then recursive body (FUN_004305a0: 7 flags, 4 u32, 3 cstr, 4 vec3, counted anims/children/items) | ✅ mod_dump header 2305/2305 |
 | .MPD | 1741 | 4-byte header (u32) + raw MP3 stream (sync 0xFFF3 at offset 4) | ✅ mpd_dump 1741/1741 |
 | .MOT | 1738 | LightWave motion "LWMO" text: magic, version, channels, frames, then per-frame (5 ints + 9 floats) | ✅ mot.c 1737/1738 |
 | .PG | 1430 | particle gen text: TEXTURE/ANIM_TIME/V0/VMAX/BEGIN_PHASE... | ✅ pg.c 1429/1430 |
