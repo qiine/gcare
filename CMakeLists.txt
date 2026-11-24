@@ -49,6 +49,7 @@ add_executable(gc
     src/game/obn.c
     src/game/settings.c
     src/game/campaign.c
+    src/game/dialog.c
 )
 # Windows target links user32/gdi32 for WinMain; Linux headless needs nothing extra
 if(WIN32)
@@ -119,6 +120,9 @@ add_executable(settings_test src/tools/settings_test.cpp src/game/settings.c src
 
 # Campaign (.CAM) dumper
 add_executable(campaign_dump src/tools/campaign_dump.cpp src/game/campaign.c)
+
+# UI dialog (DIALOGS/*.TXT) dumper
+add_executable(dialog_dump src/tools/dialog_dump.cpp src/game/dialog.c)
 
 # Script runtime dumper (executes START script, spawns real entities)
 add_executable(scriptrt_dump src/tools/scriptrt_dump.cpp

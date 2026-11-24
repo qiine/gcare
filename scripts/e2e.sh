@@ -76,6 +76,12 @@ EOF
     echo "bulk .$e1/.$e2: $ok/$tot"; [ "$ok" = "$tot" ] || fail=1; }
 bulk2 OBN OBD "$BUILD/obn_dump"
 bulk CAM "$BUILD/campaign_dump"
+# all DIALOGS/*.TXT UI layouts
+dtot=0; dok=0
+while IFS= read -r f; do case "$f" in */DIALOGS/*) case "$f" in *.TXT|*.txt) dtot=$((dtot+1)); "$BUILD/dialog_dump" "$f" > /dev/null 2>&1 && dok=$((dok+1));; esac;; esac; done <<EOF
+$(find extracted -path '*/DIALOGS/*')
+EOF
+echo "bulk DIALOGS: $dok/$dtot"; [ "$dok" = "$dtot" ] || fail=1
 # every campaign mission loads fully (all 7 file types)
 mtot=0; mok=0
 for d in extracted/DARKCONS0.sdf/MISSIONS/M*/; do n=$(basename "$d"); mtot=$((mtot+1)); "$BUILD/mission_dump" extracted/DARKCONS0.sdf "$n" > /dev/null 2>&1 && mok=$((mok+1)); done
